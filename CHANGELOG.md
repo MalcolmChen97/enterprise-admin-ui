@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Docs
 - `references/data-formatting.md` has a ko-KR profile for won, Seoul time, business registration numbers and Hangul name search (#50).
+- `references/data-formatting.md` has a ja-JP profile for yen, Tokyo time, invoice registration numbers and width-aware search (#34).
 - `references/data-formatting.md` has a de-DE profile for German number, currency and date formats, Berlin time, phone and VAT identifiers, and name sorting and search. Thanks @friedman-max (#41).
 - `references/data-formatting.md` has a fr-FR profile for French formatting, Paris time, SIREN and SIRET, and search for names with `œ` (#44).
 - `references/data-formatting.md` has a zh-CN profile: CNY, chart axes in 万 and 亿, dates and times in `Asia/Shanghai`, and pinyin sorting and search. Thanks @felix-windsor (#42).
