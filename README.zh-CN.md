@@ -30,7 +30,7 @@ Windows PowerShell 中运行 `npx.cmd skills add vietIT2002/enterprise-admin-ui 
 - **一致性结果：** 在一个五页的测试应用中，技能 0.7.0 版本在 8/8 次运行中（其中 4 次在一个自带主题的变体上）让所有页面的分页和筛选栏保持一致，而技能的早期版本为 0/4 次。包括页面标题区在内的全部 6 种共享模式在 7/8 次运行中一致。测量于 2026-12-09，使用一个模型、一个测试应用及其变体，以及项目自己构建的评分器。[详情与局限](docs/results.md#consistency-across-pages)
 - **局限：** 本技能不了解你的业务。在同样 12 个界面上，提示词没有说明的规则（例如工资单上的法定扣款）从 33% 提高到 46%。提示词写明的规则，技能会照此应用：两个界面上写明的 6 条规则，在 3/3 个页面上都得到体现。请把它们写进提示词，或写进 `DESIGN.md` 的 Business rules 部分。[它能帮上什么，帮不上什么](docs/results.md#where-it-helps-and-where-it-cannot)
 
-[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![许可证：MIT](https://img.shields.io/badge/license-MIT-blue) ![版本 0.7.1](https://img.shields.io/badge/version-0.7.1-blue)
+[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![许可证：MIT](https://img.shields.io/badge/license-MIT-blue) ![版本 0.8.0](https://img.shields.io/badge/version-0.8.0-blue)
 
 **目录：** [界面的变化](#你的界面会有什么变化) · [安装](#安装) · [使用](#使用) · [工作原理](#工作原理) · [与同类技能对比](#与同类技能对比) · [常见问题](#常见问题) · [参与贡献](#参与贡献)
 

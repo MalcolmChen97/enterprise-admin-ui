@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-13
+
+Icons that follow the project, an Angular Material section, a Codex plugin that installs, and seven new locale profiles (en-GB, de-DE, zh-CN, pt-BR, fr-FR, ko-KR, ja-JP). Not re-measured on the benchmark.
+
 ### Added
 - Icons. The skill now finds the icon set the project already uses (an icon font, a package such as lucide-react or `@ant-design/icons`, an SVG sprite) and keeps using it, instead of assuming lucide. Header, toolbar, bulk-bar and menu actions carry an icon and a label, form and dialog buttons stay text only, and icon-only controls are named. Empty, no-results, not-found and no-permission states show one muted icon, while errors keep their danger tone. A task on some screens follows how the app's other screens use icons. The new `references/icons.md` has the rules and an action and icon map for lucide, Ant Design, MUI, Element Plus, Font Awesome and Material Symbols, with every name checked against its package. `DESIGN.md` gains an Icons section, `references/anti-patterns.md` a new `icon-soup` tell, and the list, detail and form templates now show the icons.
 - `references/component-libraries.md` has an Angular Material section (Angular Material 22): 40px table rows set once in the theme, a paginator with range, total and page sizes kept in the URL, labels above fields in new forms, and confirmation dialogs that open on Cancel. Thanks @Aaditya1305 (#57).
@@ -315,6 +319,7 @@ The data is in the benchmark repository, and `docs/results.md` has the details.
 - `scripts/audit.js`, a dependency-free browser audit (17 rules, 0–100 score). Version 0.2.0 replaces the tracked-uppercase rule with `uppercase-text`.
 - Benchmark: 8 briefs plus 3 held-out briefs with acceptance checklists, and runs without and with the skill. Kept in the development repository, not published here.
 
+[0.8.0]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.8.0
 [0.7.1]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.7.1
 [0.7.0]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.7.0
 [0.6.0]: https://github.com/vietIT2002/enterprise-admin-ui/releases/tag/v0.6.0

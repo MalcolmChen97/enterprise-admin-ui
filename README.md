@@ -30,7 +30,7 @@ Then try a prompt:
 - **Consistency result:** on a five-page test app, version 0.7.0 of the skill kept pagination and the filter bar the same on every page in 8 of 8 runs, four of them on a variant with its own theme; an earlier version of the skill did in 0 of 4. All six shared patterns, the page header included, matched in 7 of 8. Measured on 2026-12-09 with one model, one test app and its variant, and a grader the project built. [Details and limits](docs/results.md#consistency-across-pages)
 - **Limits:** the skill does not know your business. On the same 12 screens, rules the prompt did not state, such as statutory payroll deductions, went from 33% to 46%. When the prompt states them, the skill applies them: six stated rules on two screens appeared on 3 of 3 pages each. Put them in your prompt or in the Business rules section of `DESIGN.md`. [Where it helps, and where it cannot](docs/results.md#where-it-helps-and-where-it-cannot)
 
-[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Version 0.7.1](https://img.shields.io/badge/version-0.7.1-blue)
+[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Version 0.8.0](https://img.shields.io/badge/version-0.8.0-blue)
 
 **Contents:** [What changes](#what-changes-in-your-screens) · [Install](#install) · [Use it](#use-it) · [How it works](#how-it-works) · [How it compares](#how-it-compares) · [FAQ](#faq) · [Contributing](#contributing)
 
