@@ -22,6 +22,20 @@
 </style>
 </head>
 <body class="bg-white text-sm text-slate-900 antialiased">
+<!-- Icons: Lucide (https://lucide.dev), ISC License -->
+<svg hidden>
+  <symbol id="i-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-copy-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="15" x2="15" y1="12" y2="18"/><line x1="12" x2="18" y1="15" y2="15"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+  <symbol id="i-circle-exclamation-point" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+</svg>
 <!--
   Template: record detail page. Copy it, then replace the entity, the key fields, the sections and
   the mock data. Keep the parts that scripts/audit-cli.mjs --states --checks looks for:
@@ -34,9 +48,9 @@
     <div class="flex h-12 items-center px-4 font-semibold">Acme ERP</div>
     <nav aria-label="Main" class="px-2 pb-4">
       <p class="px-2 pb-1 pt-3 text-xs font-medium text-slate-600">Sales</p>
-      <a href="#" aria-current="page" class="flex h-8 items-center rounded bg-slate-200 px-2 font-medium">Orders</a>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Customers</a>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Invoices</a>
+      <a href="#" aria-current="page" class="flex h-8 items-center gap-2 rounded bg-slate-200 px-2 font-medium"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-shopping-cart"/></svg>Orders</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-users"/></svg>Customers</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-file-text"/></svg>Invoices</a>
     </nav>
   </aside>
 
@@ -57,9 +71,9 @@
         </dl>
       </div>
       <div class="flex shrink-0 items-center gap-2">
-        <button type="button" id="btn-print" class="h-8 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50">Print</button>
-        <button type="button" id="btn-ship" class="h-8 rounded bg-blue-700 px-3 font-medium text-white hover:bg-blue-800">Ship order</button>
-        <button type="button" id="btn-more" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for SO-1043" class="h-8 w-8 rounded border border-slate-300 bg-white hover:bg-slate-50">⋯</button>
+        <button type="button" id="btn-print" class="inline-flex h-8 items-center gap-1.5 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-printer"/></svg>Print</button>
+        <button type="button" id="btn-ship" class="inline-flex h-8 items-center gap-1.5 rounded bg-blue-700 px-3 font-medium text-white hover:bg-blue-800"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg>Ship order</button>
+        <button type="button" id="btn-more" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for SO-1043" title="More actions for SO-1043" class="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white hover:bg-slate-50"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
       </div>
     </header>
 
@@ -85,6 +99,7 @@
               </table>
             </div>
             <div data-state="empty" hidden class="rounded-md border border-dashed border-slate-300 px-6 py-8 text-center">
+              <svg class="mx-auto mb-3 block size-10 text-slate-400" aria-hidden="true"><use href="#i-package"/></svg>
               <p class="font-medium">This order has no lines yet</p>
               <button type="button" class="mt-3 h-8 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50">Add line</button>
             </div>
@@ -92,8 +107,8 @@
               <div class="h-3 w-2/3 rounded bg-slate-200"></div><div class="h-3 w-1/2 rounded bg-slate-200"></div><div class="h-3 w-3/5 rounded bg-slate-200"></div>
             </div>
             <div data-state="error" hidden role="alert" class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-800">
-              <p class="font-medium">Lines could not be loaded.</p>
-              <button type="button" class="retry mt-2 h-8 rounded border border-red-300 bg-white px-3 hover:bg-red-100">Retry</button>
+              <p class="flex items-center gap-2 font-medium"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-circle-exclamation-point"/></svg>Lines could not be loaded.</p>
+              <button type="button" class="retry ml-6 mt-2 h-8 rounded border border-red-300 bg-white px-3 hover:bg-red-100">Retry</button>
             </div>
           </div>
         </section>
@@ -103,13 +118,14 @@
           <div data-region="activity" class="mt-2">
             <ol data-state="ready" id="activity" class="space-y-3 border-l border-slate-200 pl-4"></ol>
             <div data-state="empty" hidden class="rounded-md border border-dashed border-slate-300 px-6 py-6 text-center">
+              <svg class="mx-auto mb-3 block size-10 text-slate-400" aria-hidden="true"><use href="#i-activity"/></svg>
               <p class="font-medium">No activity yet</p>
               <button type="button" class="mt-3 h-8 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50">Add note</button>
             </div>
             <div data-state="loading" aria-busy="true" hidden class="space-y-2" aria-label="Loading activity"><div class="h-3 w-1/2 rounded bg-slate-200"></div><div class="h-3 w-2/5 rounded bg-slate-200"></div></div>
             <div data-state="error" hidden role="alert" class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-800">
-              <p class="font-medium">Activity could not be loaded.</p>
-              <button type="button" class="retry mt-2 h-8 rounded border border-red-300 bg-white px-3 hover:bg-red-100">Retry</button>
+              <p class="flex items-center gap-2 font-medium"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-circle-exclamation-point"/></svg>Activity could not be loaded.</p>
+              <button type="button" class="retry ml-6 mt-2 h-8 rounded border border-red-300 bg-white px-3 hover:bg-red-100">Retry</button>
             </div>
           </div>
         </section>
@@ -139,8 +155,8 @@
 </div>
 
 <div id="menu" role="menu" hidden class="fixed z-20 w-44 rounded-md border border-slate-200 bg-white py-1 shadow-md">
-  <button type="button" role="menuitem" data-act="duplicate" class="block h-8 w-full px-3 text-left hover:bg-slate-100">Duplicate</button>
-  <button type="button" role="menuitem" data-act="cancel" class="block h-8 w-full px-3 text-left text-red-700 hover:bg-slate-100">Cancel order</button>
+  <button type="button" role="menuitem" data-act="duplicate" class="flex h-8 w-full items-center gap-2 px-3 text-left hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-copy-plus"/></svg>Duplicate</button>
+  <button type="button" role="menuitem" data-act="cancel" class="flex h-8 w-full items-center gap-2 px-3 text-left text-red-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-ban"/></svg>Cancel order</button>
 </div>
 
 <div id="backdrop" hidden class="fixed inset-0 z-30 bg-slate-900/40"></div>

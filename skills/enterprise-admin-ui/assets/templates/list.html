@@ -20,6 +20,25 @@
 </style>
 </head>
 <body class="bg-white text-sm text-slate-900 antialiased">
+<!-- Icons: Lucide (https://lucide.dev), ISC License -->
+<svg hidden>
+  <symbol id="i-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="i-arrow-left-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-file-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-ellipsis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-search-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-circle-exclamation-point" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+</svg>
 <!--
   Template: list page. Copy it, then replace the entity ("order"), the columns, the filters and
   the mock data. Keep the parts that scripts/audit-cli.mjs --states --checks looks for:
@@ -33,12 +52,12 @@
     <div class="flex h-12 items-center px-4 font-semibold">Acme ERP</div>
     <nav aria-label="Main" class="px-2 pb-4">
       <p class="px-2 pb-1 pt-3 text-xs font-medium text-slate-600">Sales</p>
-      <a href="#" aria-current="page" class="flex h-8 items-center rounded bg-slate-200 px-2 font-medium">Orders</a>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Customers</a>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Invoices</a>
+      <a href="#" aria-current="page" class="flex h-8 items-center gap-2 rounded bg-slate-200 px-2 font-medium"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-shopping-cart"/></svg>Orders</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-users"/></svg>Customers</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-file-text"/></svg>Invoices</a>
       <p class="px-2 pb-1 pt-3 text-xs font-medium text-slate-600">Inventory</p>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Products</a>
-      <a href="#" class="flex h-8 items-center rounded px-2 text-slate-700 hover:bg-slate-100">Stock movements</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-package"/></svg>Products</a>
+      <a href="#" class="flex h-8 items-center gap-2 rounded px-2 text-slate-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Stock movements</a>
     </nav>
   </aside>
 
@@ -46,15 +65,15 @@
     <header class="flex items-center justify-between gap-4">
       <h1 class="text-xl font-semibold">Orders</h1>
       <div class="flex items-center gap-2">
-        <button type="button" id="btn-export" class="h-8 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50">Export <span id="export-count" class="tnum">0</span> orders</button>
-        <button type="button" id="btn-create" class="h-8 rounded bg-blue-700 px-3 font-medium text-white hover:bg-blue-800">Create order</button>
+        <button type="button" id="btn-export" class="inline-flex h-8 items-center gap-1.5 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-file-down"/></svg>Export <span id="export-count" class="tnum">0</span> orders</button>
+        <button type="button" id="btn-create" class="inline-flex h-8 items-center gap-1.5 rounded bg-blue-700 px-3 font-medium text-white hover:bg-blue-800"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-plus"/></svg>Create order</button>
       </div>
     </header>
 
     <div class="mt-3 flex gap-1 border-b border-slate-200" role="group" aria-label="Status" id="tabs"></div>
 
     <div class="mt-3 flex flex-wrap items-center gap-2">
-      <input type="search" id="q" aria-label="Search orders by number or customer" placeholder="Search number or customer" class="h-8 w-72 rounded border border-slate-300 px-2">
+      <div class="relative" data-no-print><svg class="pointer-events-none absolute left-2 top-2 size-4 text-slate-500" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" aria-label="Search orders by number or customer" placeholder="Search number or customer" class="h-8 w-72 rounded border border-slate-300 pl-8 pr-2"></div>
       <label class="sr-only" for="f-channel">Channel</label>
       <select id="f-channel" class="h-8 rounded border border-slate-300 bg-white px-2">
         <option value="">All channels</option><option>Online</option><option>Store</option><option>Phone</option>
@@ -89,6 +108,7 @@
         </table>
       </div>
       <div data-state="empty" hidden class="rounded-md border border-dashed border-slate-300 px-6 py-10 text-center">
+        <svg id="empty-icon" class="mx-auto mb-3 block size-10 text-slate-400" aria-hidden="true"><use href="#i-search-x"/></svg>
         <p class="font-medium" id="empty-title">No orders match these filters</p>
         <p class="mt-1 text-slate-600" id="empty-text">Try another status or search, or clear the filters.</p>
         <button type="button" id="empty-action" class="mt-3 h-8 rounded border border-slate-300 bg-white px-3 hover:bg-slate-50">Clear filters</button>
@@ -98,25 +118,25 @@
         <div id="skeleton"></div>
       </div>
       <div data-state="error" hidden class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-800" role="alert">
-        <p class="font-medium">Orders could not be loaded.</p>
-        <p class="mt-1">Check your connection, then try again.</p>
-        <button type="button" id="retry" class="mt-2 h-8 rounded border border-red-300 bg-white px-3 text-red-800 hover:bg-red-100">Retry</button>
+        <p class="flex items-center gap-2 font-medium"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-circle-exclamation-point"/></svg>Orders could not be loaded.</p>
+        <p class="mt-1 pl-6">Check your connection, then try again.</p>
+        <button type="button" id="retry" class="ml-6 mt-2 h-8 rounded border border-red-300 bg-white px-3 text-red-800 hover:bg-red-100">Retry</button>
       </div>
 
       <div id="pager" class="mt-2 flex items-center justify-end gap-3 text-slate-700">
         <label for="page-size">Rows per page</label>
         <select id="page-size" class="h-8 rounded border border-slate-300 bg-white px-2"><option>20</option><option>50</option><option>100</option></select>
         <span id="page-range" class="tnum"></span>
-        <button type="button" id="prev" class="h-8 w-8 rounded border border-slate-300 bg-white" aria-label="Previous page">‹</button>
-        <button type="button" id="next" class="h-8 w-8 rounded border border-slate-300 bg-white" aria-label="Next page">›</button>
+        <button type="button" id="prev" class="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white" aria-label="Previous page" title="Previous page"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+        <button type="button" id="next" class="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white" aria-label="Next page" title="Next page"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
       </div>
     </section>
   </main>
 </div>
 
 <div id="menu" role="menu" hidden class="fixed z-20 w-40 rounded-md border border-slate-200 bg-white py-1 shadow-md">
-  <button type="button" role="menuitem" data-act="open" class="block h-8 w-full px-3 text-left hover:bg-slate-100">Open</button>
-  <button type="button" role="menuitem" data-act="delete" class="block h-8 w-full px-3 text-left text-red-700 hover:bg-slate-100">Delete</button>
+  <button type="button" role="menuitem" data-act="open" class="flex h-8 w-full items-center gap-2 px-3 text-left hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-eye"/></svg>Open</button>
+  <button type="button" role="menuitem" data-act="delete" class="flex h-8 w-full items-center gap-2 px-3 text-left text-red-700 hover:bg-slate-100"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
 </div>
 
 <div id="backdrop" hidden class="fixed inset-0 z-30 bg-slate-900/40"></div>
@@ -164,6 +184,8 @@
   if (forced === 'empty') orders = [];
 
   const $ = (id) => document.getElementById(id);
+  // An icon from the sprite at the top of <body> (references/icons.md).
+  const icon = (name) => `<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const announce = (html) => { $('toast').innerHTML = `<div class="flex items-center gap-3 rounded-md border border-slate-200 bg-white px-4 py-3 shadow-md">${html}</div>`; clearTimeout(announce.t); announce.t = setTimeout(() => ($('toast').innerHTML = ''), 6000); };
   const show = (state) => document.querySelectorAll('[data-region="orders"] [data-state]').forEach((e) => (e.hidden = e.dataset.state !== state));
 
@@ -193,7 +215,7 @@
     const chips = [];
     if (ui.q) chips.push(['q', `Search: ${ui.q}`]);
     if (ui.channel) chips.push(['channel', `Channel: ${ui.channel}`]);
-    $('chips').innerHTML = chips.map(([k, t]) => `<span class="inline-flex h-6 items-center gap-1 rounded-full bg-slate-100 pl-2 pr-1 text-slate-700">${t}<button type="button" data-chip="${k}" class="h-6 w-6 rounded-full hover:bg-slate-200" aria-label="Remove filter ${t}">×</button></span>`).join('') + (chips.length ? '<button type="button" id="clear-all" class="h-6 px-2 text-blue-700 underline">Clear all</button>' : '');
+    $('chips').innerHTML = chips.map(([k, t]) => `<span class="inline-flex h-6 items-center gap-1 rounded-full bg-slate-100 pl-2 pr-1 text-slate-700">${t}<button type="button" data-chip="${k}" class="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-200" aria-label="Remove filter ${t}" title="Remove filter ${t}">${icon('x')}</button></span>`).join('') + (chips.length ? '<button type="button" id="clear-all" class="h-6 px-2 text-blue-700 underline">Clear all</button>' : '');
   }
 
   function render() {
@@ -205,7 +227,7 @@
     $('result-count').textContent = fmtCount(list.length);
     $('result-total').textContent = `${fmtAmount(total)} ${CURRENCY}`;
     const selectedCount = ui.allMatching ? list.length : ui.selected.size;
-    $('btn-export').innerHTML = selectedCount ? `Export <span class="tnum">${fmtCount(selectedCount)}</span> selected` : `Export <span id="export-count" class="tnum">${fmtCount(list.length)}</span> orders`;
+    $('btn-export').innerHTML = icon('file-down') + (selectedCount ? `Export <span class="tnum">${fmtCount(selectedCount)}</span> selected` : `Export <span id="export-count" class="tnum">${fmtCount(list.length)}</span> orders`);
     $('bulk').hidden = !selectedCount;
     $('bulk-count').textContent = fmtCount(selectedCount);
     $('bulk-all-count').textContent = fmtCount(list.length);
@@ -215,6 +237,7 @@
 
     if (!list.length) {
       const firstUse = orders.length === 0;
+      $('empty-icon').firstElementChild.setAttribute('href', firstUse ? '#i-shopping-cart' : '#i-search-x');
       $('empty-title').textContent = firstUse ? 'No orders yet' : 'No orders match these filters';
       $('empty-text').textContent = firstUse ? 'Orders appear here when you create one or a customer orders online.' : 'Try another status or search, or clear the filters.';
       $('empty-action').textContent = firstUse ? 'Create order' : 'Clear filters';
@@ -238,7 +261,7 @@
         <td class="tnum whitespace-nowrap px-3">${fmtDate(o.date)}</td>
         <td class="px-3"><span class="inline-flex h-6 items-center whitespace-nowrap rounded-full px-2 text-xs font-medium ${TONE[o.status]}">${o.status}</span></td>
         <td class="tnum whitespace-nowrap px-3 text-right">${fmtAmount(o.total)}</td>
-        <td class="px-3 text-right"><button type="button" data-menu="${o.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${o.id}" class="h-8 w-8 rounded hover:bg-slate-100">⋯</button></td>
+        <td class="px-3 text-right"><button type="button" data-menu="${o.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for ${o.id}" title="Actions for ${o.id}" class="inline-flex h-8 w-8 items-center justify-center rounded hover:bg-slate-100">${icon('ellipsis')}</button></td>
       </tr>`).join('');
     const ids = rows.map((o) => o.id);
     const onPage = ids.filter((id) => ui.allMatching || ui.selected.has(id)).length;
