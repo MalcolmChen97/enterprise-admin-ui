@@ -49,7 +49,7 @@ Order, top to bottom [Polaris, Atlassian, Primer]:
 4. **Tabs or filter bar** directly under, with a bottom border.
 
 - The title is never truncated. A list page uses the plural object type ("Orders"); a record page uses the record's name.
-- **Actions:** one primary button (verb + noun: "Create order") and an overflow menu (⋯) for the rest. A list page may also show Import and Export as secondary outline buttons [Polaris]; a record page shows the primary action and the overflow menu only. At most 3 visible buttons in total `[inferred]`. Header buttons carry an icon and a label, and the overflow menu trigger is an icon-only button named after the record ("More actions for SO-1043"); the icon for each action comes from the map in `icons.md`.
+- **Actions:** one primary button (verb + noun: "Create order") and an overflow menu (⋯) for the rest. A list page may also show Import and Export as secondary outline buttons [Polaris]; a record page shows the primary action and the overflow menu only. At most 3 visible buttons in total `[inferred]`. Header buttons carry an icon and a label by default, and the overflow menu trigger is an icon-only button named after the record ("More actions for SO-1043"); the icon for each action comes from the map in `icons.md`.
 - Place the primary action at the far right of the title row, with secondary actions to its left. On a full-page form, finalizing actions live in a sticky bottom bar (`sticky bottom-0 border-t bg-card`, no shadow), Cancel then Save at the right, with one emphasized button [Fiori].
 - One header per page; never inside a dialog [Polaris, Primer].
 - The header is not sticky by default. A record page with long tabs may stick the title row (48px) and the tab list only.
@@ -191,12 +191,12 @@ Breadcrumb ending in the record name, title and one primary action. `variant="li
 
 ```tsx
 import { Fragment, type ReactNode } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { Ellipsis, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
 type Crumb = { label: string; href?: string }
-type Action = { label: string; onSelect: () => void }
+type Action = { label: string; onSelect: () => void; icon?: LucideIcon } // icon + label (icons.md)
 
 export function PageHeader({ variant = 'list', crumbs, title, meta, primary, secondary = [], overflow = [], recordName }: {
   variant?: 'list' | 'record' // record pages ignore `secondary`
@@ -208,6 +208,7 @@ export function PageHeader({ variant = 'list', crumbs, title, meta, primary, sec
   overflow?: Action[]
   recordName?: string // names the overflow menu: "More actions for <recordName>"
 }) {
+  const more = `More actions${recordName ? ` for ${recordName}` : ''}`
   return (
     <header className="mb-4 flex flex-col gap-2">
       <nav aria-label="Breadcrumb">
@@ -229,20 +230,20 @@ export function PageHeader({ variant = 'list', crumbs, title, meta, primary, sec
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">{title}</h1>
         <div className="flex items-center gap-2">
-          {variant === 'list' && secondary.map((a) => <Button key={a.label} variant="outline" onClick={a.onSelect}>{a.label}</Button>)}
+          {variant === 'list' && secondary.map((a) => <Button key={a.label} variant="outline" onClick={a.onSelect}>{a.icon && <a.icon aria-hidden="true" />}{a.label}</Button>)}
           {overflow.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label={`More actions${recordName ? ` for ${recordName}` : ''}`}>
-                  <MoreHorizontal className="size-4" />
+                <Button variant="outline" size="icon" aria-label={more} title={more}>
+                  <Ellipsis className="size-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                {overflow.map((a) => <DropdownMenuItem key={a.label} onSelect={a.onSelect}>{a.label}</DropdownMenuItem>)}
+                {overflow.map((a) => <DropdownMenuItem key={a.label} onSelect={a.onSelect}>{a.icon && <a.icon aria-hidden="true" />}{a.label}</DropdownMenuItem>)}
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          {primary && <Button onClick={primary.onSelect}>{primary.label}</Button>}
+          {primary && <Button onClick={primary.onSelect}>{primary.icon && <primary.icon aria-hidden="true" />}{primary.label}</Button>}
         </div>
       </div>
       {meta && <div className="flex flex-wrap items-center gap-3 text-sm">{meta}</div>}

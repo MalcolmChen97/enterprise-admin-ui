@@ -63,7 +63,7 @@ Read this when you build any data table: a list page, a related list on a detail
 ## Selection and bulk actions
 
 - The first column holds a checkbox. The header checkbox is checked, indeterminate (some rows selected) or empty, with `aria-label="Select all rows on this page"`; each row has `aria-label="Select order DH-1043"`. Each checkbox gets a 24×24px hit area from its cell, a label or an `after:` inset (`relative after:absolute after:-inset-1`) [WCAG 2.5.8].
-- Selecting a row opens a bulk bar in place of the toolbar, at the same height. Left to right: the count "3 selected" in `tabular-nums` · "Select all 1.284 matching" when offered · the `actions` slot (at most 3 buttons, the rest under "More") · Cancel at the far right [Carbon]. The action buttons carry an icon and a label; "Select all … matching" and Cancel stay text (`icons.md`).
+- Selecting a row opens a bulk bar in place of the toolbar, at the same height. Left to right: the count "3 selected" in `tabular-nums` · "Select all 1.284 matching" when offered · the `actions` slot (at most 3 buttons, the rest under "More") · Cancel at the far right [Carbon]. The action buttons carry an icon and a label by default; "Select all … matching" and Cancel stay text (`icons.md`).
 - Cancel clears the selection and moves focus to the header checkbox (keep a ref to it), because the bar and its Cancel button unmount `[inferred]`.
 - The count is announced by a visually hidden `role="status"` element outside the bar, rendered with the list before anything is selected; the bar's own count is plain text [WCAG 4.1.3].
 - When results span several pages and the whole page is selected, the bar adds a link button "Select all 1.284 matching". After the click it reads "All 1.284 matching selected" with "Clear selection". Without this skill, agents failed here: 0 of 2 reviewed lists offered this [NN/g].
@@ -81,10 +81,10 @@ Read this when you build any data table: a list page, a related list on a detail
 
 - At most 2 visible actions per row; a third or more go into an overflow menu (⋯ button) [NN/g, Carbon].
 - Prefer one visible action (Edit) and the rest in the menu [Primer]. The identifier link already opens the record, so a "View" button adds nothing.
-- A visible action is an icon-only button only when everyone reads its icon the same way: Edit (pencil), View (eye), Download. Any other action is a short text button ("Approve"). Delete always stays in the ⋯ menu (`icons.md`).
+- A visible action is, by default, an icon-only button only when everyone reads its icon the same way: Edit (pencil), View (eye), Download. Any other action is a short text button ("Approve"). Delete always stays in the ⋯ menu (`icons.md`).
 - Each button has a unique accessible name that includes the record: `aria-label="Actions for order DH-1043"`, `aria-label="Edit invoice INV-1043"` [Atlassian]. An icon-only button repeats it in `title`.
 - The actions column is last, right-aligned, with a visually hidden header (`<span className="sr-only">Actions</span>`).
-- Menu items carry an icon and a label, from the same map on every screen (`icons.md`). Destructive items sit last in the menu, separated, with the icon and the text in `text-destructive`.
+- Menu items carry an icon and a label by default, from the same map on every screen (`icons.md`). Destructive items sit last in the menu, separated, with the icon and the text in `text-destructive`.
 - Do: hide actions the user's role can never use. Don't: show four identical-looking icon buttons per row.
 
 ## Pagination and large data

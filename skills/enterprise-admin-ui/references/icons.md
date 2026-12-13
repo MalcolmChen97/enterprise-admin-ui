@@ -39,7 +39,7 @@ Before adding an icon, find the set the project already uses and keep using it.
 
 Which convention applies:
 1. **DESIGN.md's Icons section** wins when it records one.
-2. **A task on one or a few screens** follows how the app's other screens use icons on buttons, both ways: a text-only app stays text only, and an app that puts icons on Save and Cancel keeps them. The reply names where the app differs from the default below and offers to apply the default across the app.
+2. **A task on one or a few screens** follows how the app's other screens use icons on buttons, both ways: a text-only app stays text only, and an app that puts icons on Save and Cancel keeps them. The reply names where the app differs from the default below and offers to apply the default across the app. The icon in empty and not-found states follows the other screens too.
 3. **A whole-app task** (applying this skill to the app, a redesign, a new look) applies the default below to every screen. It keeps the icons the project already puts on form and dialog buttons, which are a house style rather than a tell, and removes only what [What not to do](#what-not-to-do) lists. The set stays the project's.
 
 The default:
@@ -65,8 +65,9 @@ Form footer:                                                     [Cancel] [Save]
 ## Action and icon map
 
 The same action always uses the same icon, and two actions never share one. DESIGN.md's map comes first; this is the default.
-- **lucide** names are lucide 1.x (checked against `lucide-static` 1.91); lucide-react writes them in PascalCase (`file-down` → `FileDown`). A project on lucide 0.x keeps its older names (`circle-alert`, `circle-help`, `file-question`, `filter`, `trash-2`).
+- **lucide** names are those of lucide 1.91 (`lucide-static`); lucide-react writes them in PascalCase (`file-down` → `FileDown`). lucide renames icons now and then, so an older install exports other names: before 1.68 the error icon is `circle-alert` (`CircleAlert`), and older versions call Help, Not found and Filter `circle-help`, `file-question` and `filter`. Import the name the installed lucide-react exports (search its `.d.ts`). The code in these references uses names that exist from lucide 0.400 to 1.91 (`CircleAlert`, `Ellipsis`, `LoaderCircle`).
 - **MUI** names are the default style; a project on another style adds its suffix (`Outlined`, `Rounded`). **Font Awesome** names are the 6 and 7 class names, used with `fa-solid`. **Material Symbols** names are the ligatures.
+- **Older icon fonts.** Font Awesome 5 (`fas fa-…`) names some icons differently: `fa-times` (Close), `fa-search` (Search, No results), `fa-ellipsis-h` (More actions), `fa-cog` (Settings), `fa-redo-alt` (Refresh), `fa-external-link-alt` (External link), `fa-archive` (Archive), `fa-exclamation-circle` (Error), `fa-question-circle` (Help), `fa-check-circle` (Success), and it has no Not found icon (`fa-file-circle-question` came in 6.1). Material Icons, the older `material-icons` font, has no `file_export` or `unknown_document`: use `file_download` for Export and `find_in_page` for Not found. Check every name against the version the project loads: a missing Font Awesome name draws nothing, and a missing ligature shows as a word.
 - **—** means the set has no distinct icon: choose one that no other action uses and record it in DESIGN.md.
 
 | Action | lucide | Ant Design | MUI | Element Plus | Font Awesome | Material Symbols |

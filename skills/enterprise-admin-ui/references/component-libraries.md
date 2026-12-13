@@ -11,7 +11,7 @@ Read this when the screens are built with Ant Design (antd 6), MUI (Material UI 
 
 ## What to keep and what to set
 
-- Keep the library's components, its icon package and the project's theme. The icons come from `@ant-design/icons` (`PlusOutlined`, `DeleteOutlined`…), `@mui/icons-material` (`Add`, `Delete`…) or `@element-plus/icons-vue` (`Plus`, `Delete`…); which controls carry one and the icon for each action are in `icons.md`. The library's empty picture gives way to one 40px icon: Ant `Empty` through `image`, Element Plus `el-empty` through the `#image` slot. A list stays the library's table, not a hand-built `<table>`. A change of look (colour, radius, shadow, font) is made once in the theme (`ConfigProvider theme`, `createTheme`, Element Plus SCSS variables), never on one screen with `style`, `sx` or `!important`.
+- Keep the library's components, its icon package and the project's theme. The icons come from `@ant-design/icons` (`PlusOutlined`, `DeleteOutlined`…), `@mui/icons-material` (`Add`, `Delete`…) or `@element-plus/icons-vue` (`Plus`, `Delete`…); which controls carry one and the icon for each action are in `icons.md`. Ant icons render `role="img"` with an English `aria-label`, so an Ant icon beside text gets `aria-hidden`. The library's empty picture gives way to one 40px icon: Ant `Empty` through `image`, Element Plus `el-empty` through the `#image` slot. A list stays the library's table, not a hand-built `<table>`. A change of look (colour, radius, shadow, font) is made once in the theme (`ConfigProvider theme`, `createTheme`, Element Plus SCSS variables), never on one screen with `style`, `sx` or `!important`.
 - The layout, state and saving rules apply in full, through props: range, total and page size on the pager, right-aligned numbers, 40px rows, labels above fields, a confirmation that names the record, and empty, loading and error states inside the table.
 - The library's theme defaults stay (SKILL.md Scope and precedence). When you create the theme of a new app, use the values under Theme in each section; map an existing theme with `tokens.md` (Mapping to existing design systems).
 - These defaults break a layout or behaviour rule. Override them with a prop on every screen, or once in the theme's default props:
@@ -65,8 +65,8 @@ export function OrdersTable({ rows, total, pending, failed, refetching, locale, 
     { title: 'Customer', dataIndex: 'customer' },
     { title: 'Total (VND)', dataIndex: 'total', align: 'right', className: 'tabular-nums', render: (v: number) => formatAmount(v, 'VND', locale) },
     { title: 'Actions', key: 'actions', align: 'right',
-      render: (_, o) => <Dropdown trigger={['click']} menu={{ items: [{ key: 'delete', danger: true, icon: <DeleteOutlined />, label: 'Delete', onClick: () => confirmDelete(o) }] }}>
-        <Button size="small" type="text" icon={<EllipsisOutlined />} aria-label={`Actions for order ${o.number}`} title={`Actions for order ${o.number}`} /></Dropdown> },
+      render: (_, o) => <Dropdown trigger={['click']} menu={{ items: [{ key: 'delete', danger: true, icon: <DeleteOutlined aria-hidden />, label: 'Delete', onClick: () => confirmDelete(o) }] }}>
+        <Button size="small" type="text" icon={<EllipsisOutlined aria-hidden />} aria-label={`Actions for order ${o.number}`} title={`Actions for order ${o.number}`} /></Dropdown> },
   ]
   const emptyText = pending ? <Skeleton active title={false} paragraph={{ rows: 6 }} />
     : failed ? <Alert type="error" showIcon title="Couldn't load orders. Check your connection and try again." action={<Button size="small" onClick={refetch}>Retry</Button>} />

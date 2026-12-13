@@ -204,7 +204,7 @@ export function BulkBar({ count, locale, onClear, headerCheckbox, actions }: {
 
 ```tsx
 import { useRef, useState, type RefObject } from 'react'
-import { Loader2 } from 'lucide-react'
+import { LoaderCircle } from 'lucide-react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -243,7 +243,7 @@ export function DeleteRoleDialog({ role, users, locale, onDelete, focusAfter }: 
           <AlertDialogCancel disabled={busy}>Keep role</AlertDialogCancel>
           <AlertDialogAction className={buttonVariants({ variant: 'destructive' })} disabled={busy}
             onClick={(e) => { e.preventDefault(); void confirm() }}>
-            {busy && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}Delete role
+            {busy && <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}Delete role
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

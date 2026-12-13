@@ -94,7 +94,7 @@ Cards have a 1px border and no shadow; they lift only while being dragged. A car
 
 ```tsx
 <DropdownMenu>
-  <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Actions for ${t.code}`}><MoreHorizontal /></Button></DropdownMenuTrigger>
+  <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Actions for ${t.code}`}><Ellipsis /></Button></DropdownMenuTrigger>
   <DropdownMenuContent align="end">
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>Move to…</DropdownMenuSubTrigger>

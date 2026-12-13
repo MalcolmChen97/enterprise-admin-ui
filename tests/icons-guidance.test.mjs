@@ -1,7 +1,7 @@
 // The icon guidance: SKILL.md routes to references/icons.md, and the skill, icons.md and DESIGN.template agree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../tools/build-adapters.mjs';
 
@@ -128,4 +128,86 @@ test('navigation and filters point to icons.md', () => {
   for (const path of ['references/navigation-layout.md', 'references/filters-search.md']) {
     assert.ok(read(path).includes('icons.md'), `${path} links icons.md`);
   }
+});
+
+// Review fixes: names that compile on the lucide-react a project has installed, icons in the copied menu examples,
+// older icon-font names, the scope qualifier beside every default, a working icon-soup check.
+const REFERENCES = readdirSync(join(ROOT, SKILL_DIR, 'references')).filter((f) => f.endsWith('.md'));
+
+test('reference code imports lucide names that exist from lucide 0.400 to 1.91', () => {
+  // Too new (lucide 1.68 and later only) or old aliases the map replaces.
+  const BAD = /\b(CircleExclamationPoint|TriangleExclamationPoint|CircleQuestionMark|FileQuestionMark|AlertCircle|AlertTriangle|MoreHorizontal|MoreVertical|Loader2|CheckCircle2|XCircle|HelpCircle|Edit2|Edit3)\b/;
+  for (const f of REFERENCES.filter((f) => !['icons.md', 'component-libraries.md'].includes(f))) {
+    const hit = read(`references/${f}`).split('\n').find((l) => BAD.test(l));
+    assert.equal(hit, undefined, `${f}: ${hit}`);
+  }
+});
+
+test('icons.md says when lucide renamed its icons and to import what the installed version exports', () => {
+  const map = section(read('references/icons.md'), '## Action and icon map');
+  assert.ok(map.includes('1.68'), 'the 1.68 rename');
+  assert.ok(map.includes('.d.ts'), 'check the installed version');
+});
+
+test('the copied menu examples put an icon on every item', () => {
+  const shadcn = read('references/react-shadcn.md');
+  assert.ok(shadcn.includes('<Pencil aria-hidden="true" />Edit'), 'row menu Edit');
+  assert.ok(shadcn.includes('<Ban aria-hidden="true" />Cancel order'), 'row menu Cancel order');
+  const nav = read('references/navigation-layout.md');
+  assert.match(nav, /type Action = \{[^}]*icon\?: LucideIcon/, 'PageHeader actions take an icon');
+  assert.ok(nav.includes('<a.icon aria-hidden="true" />'), 'PageHeader renders the icon');
+});
+
+test('icons.md gives the older Font Awesome and Material Icons names', () => {
+  const map = section(read('references/icons.md'), '## Action and icon map');
+  for (const s of ['Font Awesome 5', 'fa-times', 'fa-ellipsis-h', 'Material Icons', 'find_in_page']) assert.ok(map.includes(s), s);
+});
+
+test('every default in the related references carries the scope qualifier', () => {
+  const PHRASES = {
+    'references/tables.md': ['carry an icon and a label', 'icon-only button only when'],
+    'references/navigation-layout.md': ['Header buttons carry an icon and a label'],
+    'references/filters-search.md': ['leading 16px search icon', 'carries the filter icon'],
+    'references/feedback-states.md': ["has one icon from the project's set"],
+  };
+  for (const [path, phrases] of Object.entries(PHRASES)) {
+    const lines = read(path).split('\n');
+    for (const p of phrases) {
+      const found = lines.filter((l) => l.includes(p));
+      assert.ok(found.length > 0, `${path}: ${p}`);
+      for (const l of found) assert.match(l, /by default/i, `${path}: "${p}" without "by default"`);
+    }
+  }
+  const rule2 = read('references/icons.md').split('\n').find((l) => l.startsWith('2. **A task on one or a few screens**'));
+  assert.ok(rule2 && rule2.includes('empty'), 'rule 2 says state icons follow the other screens too');
+});
+
+test('icon-soup Detect handles both quote styles and prints one line per package', () => {
+  const anti = read('references/anti-patterns.md');
+  const entry = anti.slice(anti.indexOf('### icon-soup'), anti.indexOf('\n### ', anti.indexOf('### icon-soup') + 1));
+  const detect = entry.split('\n').find((l) => l.startsWith('- **Detect:**'));
+  assert.ok(detect.includes(`from ['\\"]`), 'single and double quotes');
+  assert.ok(detect.includes("-r '$1'"), 'prints the package, not the deep import');
+});
+
+test('the shadcn list error does not announce twice', () => {
+  const line = read('references/react-shadcn.md').split('\n').find((l) => l.includes("Couldn't load orders. Check your connection"));
+  assert.ok(line.includes('bg-danger-subtle'), 'danger tint');
+  assert.ok(!line.includes('role="alert"'), 'the result-count status region already announces it');
+});
+
+test('Ant icons in the examples are hidden from screen readers', () => {
+  const tags = read('references/component-libraries.md').match(/<[A-Z]\w*Outlined\b[^>]*>/g) ?? [];
+  assert.ok(tags.length >= 4, 'Ant icons in the examples');
+  for (const t of tags) assert.ok(t.includes('aria-hidden'), t);
+});
+
+test('DESIGN.template marks the icon defaults to replace', () => {
+  const icons = section(read('assets/DESIGN.template.md'), '## Icons');
+  for (const row of ['| In code |', '| Buttons |']) {
+    const line = icons.split('\n').find((l) => l.startsWith(row));
+    assert.match(line, /replace/i, row);
+  }
+  const intro = icons.split('\n').find((l) => l.startsWith('The same action always uses the same icon'));
+  assert.match(intro, /replace/i, 'action table intro');
 });

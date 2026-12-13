@@ -114,11 +114,11 @@ Build on the project's component library (shadcn/ui unless stated otherwise) and
 | | This app |
 |---|---|
 | Icon set | lucide-react (replace with the set the project already uses: an icon font, `@ant-design/icons`, an SVG sprite…) |
-| In code | `<Plus className="size-4" aria-hidden="true" />` before the label |
+| In code | `<Plus className="size-4" aria-hidden="true" />` before the label (replace with how the project writes an icon) |
 | Sizes | 16px beside text, 20px for top-bar icon buttons, 32–40px above an empty or not-found message |
-| Buttons | Header, toolbar, bulk-bar and menu actions: icon + label. Form and dialog buttons: text only. Compact repeated controls: icon only, with `aria-label` and `title`. A task on some screens follows the other screens. |
+| Buttons | Header, toolbar, bulk-bar and menu actions: icon + label. Form and dialog buttons: text only. Compact repeated controls: icon only, with `aria-label` and `title`. A task on some screens follows the other screens. (The default: replace it with what the app's screens do.) |
 
-The same action always uses the same icon:
+The same action always uses the same icon (replace the names with the project's set):
 
 | Action | Icon |
 |---|---|

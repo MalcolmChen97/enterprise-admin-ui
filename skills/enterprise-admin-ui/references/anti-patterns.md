@@ -121,7 +121,7 @@ Read this when a screen looks generic or AI-built, before you hand a screen over
 - **Looks like:** an icon before every link, in every table cell or column header; icons added to Save, Cancel and dialog buttons of an app whose screens have none; icons on tinted squares or in several colours; a second icon set next to the project's (lucide in a Font Awesome app).
 - **Why it reads as a template:** When every control has an icon, none stands out, and the eye reads the icons instead of the labels [inferred].
 - **Build instead:** The policy in `references/icons.md`: icon and label on header, toolbar, bulk-bar and menu actions; text only on form and dialog buttons (unless the app already puts icons there); icon only, named, on compact repeated controls; one muted icon on empty and not-found states; one icon set.
-- **Detect:** no audit rule; review by eye. `rg -o -N --no-filename "from '(lucide-react|@ant-design/icons|@mui/icons-material[^']*|@element-plus/icons-vue|@heroicons/react[^']*|react-icons[^']*|@tabler/icons-react|@phosphor-icons/react)" src | sort -u` printing more than one package means a second set.
+- **Detect:** no audit rule; review by eye. `rg -o -N --no-filename -r '$1' "from ['\"](lucide-react|lucide-vue-next|@ant-design/icons|@mui/icons-material|@element-plus/icons-vue|@heroicons/react|react-icons/[a-z0-9]+|@tabler/icons-react|@phosphor-icons/react|@fortawesome/[a-z-]+)" src | sort -u` printing more than one package means a second set.
 
 ### rainbow-status
 - **Looks like:** one hue per status: Pending yellow, Processing purple, Shipped blue, Delivered green, Cancelled red, Refunded pink (`bg-purple-100 text-purple-700` …).

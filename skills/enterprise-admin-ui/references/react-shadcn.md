@@ -19,8 +19,8 @@ npx shadcn@latest add table button checkbox dropdown-menu dialog alert-dialog fo
 npm i @tanstack/react-table @tanstack/react-query nuqs
 ```
 
-- Lucide icons stay 16px (`size-4`) and sit inside `Button` before the label: `<Button><Plus aria-hidden="true" />Create order</Button>`. The installed `components/ui/button.tsx` sizes and spaces them (`[&_svg]:size-4` and a gap, or a `data-icon` attribute in newer versions): follow what it does. Which buttons carry an icon, and the icon for each action, are in `icons.md`; the names are lucide 1.x, and a project on lucide-react 0.x uses the older names listed there. `form` brings react-hook-form, @hookform/resolvers and zod; newer shadcn docs steer forms to `Field` with react-hook-form's `Controller`, and the `Form`/`FormField` approach used below remains one option. In `globals.css`, replace the `:root` and `.dark` colour blocks with those of `assets/tokens.css` and use its `@theme inline` block (`tokens.md`).
-- Edit the generated components once: `button.tsx` and `input.tsx` change `h-9` to `h-8` (controls are 32px [SKILL.md Foundations]); every `components/ui` file changes `ring-ring/50` to `ring-ring` (50% falls to 2.36:1) and `outline-none` to `outline-hidden`, which keeps a transparent outline for forced colours (`accessibility.md`). Icon buttons use `size="icon-sm"`, selects `<SelectTrigger size="sm">`. `table.tsx` gives its `overflow-x-auto` container `tabIndex={0} role="region" aria-label={props['aria-label']}`, so keyboard users can scroll it [WCAG 2.1.1]; `form.tsx` puts `<CircleExclamationPoint className="size-4" aria-hidden="true" />` before the `FormMessage` text (`flex items-center gap-1`) [WCAG 1.4.1]; `sidebar.tsx` says "Toggle sidebar" in the `SidebarTrigger` text and the `SidebarRail` `aria-label` and `title`.
+- Lucide icons stay 16px (`size-4`) and sit inside `Button` before the label: `<Button><Plus aria-hidden="true" />Create order</Button>`. The installed `components/ui/button.tsx` sizes and spaces them (`[&_svg]:size-4` and a gap, or a `data-icon` attribute in newer versions): follow what it does. Which buttons carry an icon, and the icon for each action, are in `icons.md`. Import the names the installed lucide-react exports; the examples here use names that exist from lucide 0.400 to 1.91. `form` brings react-hook-form, @hookform/resolvers and zod; newer shadcn docs steer forms to `Field` with react-hook-form's `Controller`, and the `Form`/`FormField` approach used below remains one option. In `globals.css`, replace the `:root` and `.dark` colour blocks with those of `assets/tokens.css` and use its `@theme inline` block (`tokens.md`).
+- Edit the generated components once: `button.tsx` and `input.tsx` change `h-9` to `h-8` (controls are 32px [SKILL.md Foundations]); every `components/ui` file changes `ring-ring/50` to `ring-ring` (50% falls to 2.36:1) and `outline-none` to `outline-hidden`, which keeps a transparent outline for forced colours (`accessibility.md`). Icon buttons use `size="icon-sm"`, selects `<SelectTrigger size="sm">`. `table.tsx` gives its `overflow-x-auto` container `tabIndex={0} role="region" aria-label={props['aria-label']}`, so keyboard users can scroll it [WCAG 2.1.1]; `form.tsx` puts `<CircleAlert className="size-4" aria-hidden="true" />` before the `FormMessage` text (`flex items-center gap-1`) [WCAG 1.4.1]; `sidebar.tsx` says "Toggle sidebar" in the `SidebarTrigger` text and the `SidebarRail` `aria-label` and `title`.
 - Wrap the app in `QueryClientProvider` and `NuqsAdapter` (`nuqs/adapters/next/app` or `nuqs/adapters/react-router/v7`), and mount one `<Toaster position="top-right" duration={5000} visibleToasts={1} closeButton />` (`feedback-states.md`). With React Router, use a data router (`createBrowserRouter`), which `useBlocker` requires.
 - **Next.js App Router.** Read the installed `next` version and `next.config.*` first. On Next 16, Cache Components is on only with `cacheComponents: true`, which `create-next-app` sets from 16.4; Next 17 plans to turn it on everywhere. With it on, `next build` fails when a page awaits `params`, `searchParams`, `cookies()` or `headers()` with no `<Suspense>` above it; with it off, the page becomes dynamic and builds. Valid fixes: a client component that reads `useSearchParams()` / `useParams()` (`?state=`, filters, the record id) under `<Suspense>`; an async child that awaits the props under `<Suspense>`; a `loading.tsx` in the segment; `generateStaticParams` for `params` (docs, not in the build check). For a new page, keep `page.tsx` synchronous with `<Suspense fallback={<PageSkeleton />}>` around the reader. A client component that calls `useSearchParams()` with no `<Suspense>` in a prerendered route fails `next build` in both modes (flag on: "outside of `<Suspense>`"; flag off: "should be wrapped in a suspense boundary"). Keep a server page that already builds, and do not rewrite it. `tsc` and `eslint` pass either way, so run `next build` before calling the page done. Checked 2026-11 against next 16.4.6 (this skill repo's `tests/next-build` fixture): https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents, https://nextjs.org/docs/messages/blocking-route, https://nextjs.org/blog/next-16-4 (the `create-next-app` and Next 17 claims).
 - Format every value through `@/lib/format` (`data-formatting.md`). Components take required `locale` and `timeZone` props, and pages pass `LOCALE` and `TIME_ZONE` from `@/lib/locale`, copied from DESIGN.md `## Locale`; when the locale is per user, pages pass the user's setting instead.
@@ -65,7 +65,7 @@ export function AppShell({ groups, pathname, children }: { groups: NavGroup[]; p
 import type { Ref } from 'react'
 import { Link } from 'react-router'
 import type { ColumnDef, RowData } from '@tanstack/react-table'
-import { MoreHorizontal } from 'lucide-react'
+import { Ban, Ellipsis, Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -89,9 +89,9 @@ export const orderColumns = (locale: string, timeZone: string, headerCheckbox: R
   { accessorKey: 'updated_at', header: 'Last changed', cell: ({ getValue }) => { const v = getValue<string | null>(); return v ? when(v, formatDateTime(v, locale, timeZone)) : <EmptyValue /> } },
   { id: 'actions', enableSorting: false, enableHiding: false, meta: { align: 'right' }, header: () => <span className="sr-only">Actions</span>,
     cell: ({ row, table }) => <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Actions for order ${row.original.number}`}
-      disabled={table.getSelectedRowModel().rows.length > 0}><MoreHorizontal /></Button></DropdownMenuTrigger>
-      <DropdownMenuContent align="end"><DropdownMenuItem asChild><Link to={`/orders/${row.original.id}/edit`}>Edit</Link></DropdownMenuItem>
-        <DropdownMenuSeparator /><DropdownMenuItem variant="destructive">Cancel order</DropdownMenuItem></DropdownMenuContent></DropdownMenu> },
+      disabled={table.getSelectedRowModel().rows.length > 0}><Ellipsis /></Button></DropdownMenuTrigger>
+      <DropdownMenuContent align="end"><DropdownMenuItem asChild><Link to={`/orders/${row.original.id}/edit`}><Pencil aria-hidden="true" />Edit</Link></DropdownMenuItem>
+        <DropdownMenuSeparator /><DropdownMenuItem variant="destructive"><Ban aria-hidden="true" />Cancel order</DropdownMenuItem></DropdownMenuContent></DropdownMenu> },
 ]
 ```
 
@@ -193,7 +193,7 @@ export function useOrderFilters() {
 ```tsx
 import type { ReactNode } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { CircleExclamationPoint, SearchX, ShoppingCart } from 'lucide-react'
+import { CircleAlert, SearchX, ShoppingCart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { EmptyState, TableSkeleton } from '@/components/data-states'
@@ -208,7 +208,7 @@ export function OrdersList({ locale, timeZone, onCreate }: { locale: string; tim
   const { data, isPending, isError, isPlaceholderData, refetch } = useQuery({ queryKey: ['orders', params], queryFn: () => fetchOrders(params), placeholderData: keepPreviousData })
   const retry = <Button variant="outline" size="sm" onClick={() => refetch()}>Retry</Button>
   const stateBody = isPending ? (cols: number) => <TableSkeleton columns={Array.from({ length: cols }, () => null)} />
-    : isError && !data ? (cols: number) => <Message cols={cols}><div role="alert" className="my-4 flex items-center gap-3 rounded-md bg-danger-subtle px-4 py-3 text-sm text-danger-subtle-foreground"><CircleExclamationPoint className="size-4 shrink-0" aria-hidden="true" />Couldn't load orders. Check your connection and try again.{retry}</div></Message>
+    : isError && !data ? (cols: number) => <Message cols={cols}><div className="my-4 flex items-center gap-3 rounded-md bg-danger-subtle px-4 py-3 text-sm text-danger-subtle-foreground"><CircleAlert className="size-4 shrink-0" aria-hidden="true" />Couldn't load orders. Check your connection and try again.{retry}</div></Message>
     : data?.total === 0 ? (cols: number) => <Message cols={cols}>{filtered ? <EmptyState variant="no-results" icon={SearchX} entity="orders" onClear={clearAll} />
         : <EmptyState variant="first-use" icon={ShoppingCart} entity="orders" description="Orders from every channel appear here." actionLabel="Create order" onAction={onCreate} />}</Message>
     : undefined
@@ -238,7 +238,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { Loader2 } from 'lucide-react'
+import { LoaderCircle } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -287,7 +287,7 @@ function FormFooter({ isDirty, isSubmitting, onCancel }: { isDirty: boolean; isS
   return (<div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-border bg-card px-6 py-3">
     <span role="status" className="text-sm text-muted-foreground">{isDirty && <><span aria-hidden="true" className="mr-1.5 inline-block size-1.5 rounded-full bg-warning" />Unsaved changes</>}</span>
     <Button type="button" variant="outline" onClick={onCancel}>Cancel</Button>
-    <Button type="submit" disabled={isSubmitting}>{isSubmitting && <Loader2 className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}Save</Button></div>)
+    <Button type="submit" disabled={isSubmitting}>{isSubmitting && <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden="true" />}Save</Button></div>)
 }
 ```
 
