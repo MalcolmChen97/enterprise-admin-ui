@@ -243,7 +243,7 @@ skills/enterprise-admin-ui/
 | `accessibility.md` | checklist WCAG 2.2 AA cho màn hình quản trị |
 | `anti-patterns.md` | 24 dấu hiệu "template AI", mỗi dấu hiệu kèm cách sửa và cách phát hiện |
 | `react-shadcn.md` | TanStack Table, react-hook-form + zod, trạng thái trên URL, shadcn Sidebar |
-| `component-libraries.md` | Ant Design, MUI Data Grid và Vue với Element Plus: các prop cho bảng, phân trang, form, trạng thái và hộp xác nhận |
+| `component-libraries.md` | Ant Design, MUI Data Grid, Vue với Element Plus và Angular Material: các prop cho bảng, phân trang, form, trạng thái và hộp xác nhận |
 | `reports-print.md` | báo cáo (kỳ, so sánh, tổng, xuất file) và chứng từ in (hóa đơn, phiếu lương) |
 | `calendars.md` | lịch nghỉ phép, lịch ca, đặt lịch: ngày đầu tuần, thanh nhiều ngày, số người nghỉ, bàn phím |
 | `boards.md` | bảng Kanban: cột và giới hạn, chuyển thẻ không cần kéo thả, chi tiết ở bảng bên |
@@ -292,7 +292,7 @@ Các skill này dùng kết hợp được với nhau. Dùng một skill thẩm 
 
 Xem [CHANGELOG.md](CHANGELOG.md) để biết mỗi phiên bản thay đổi những gì.
 
-**Không dùng React thì có được không?** Được. Các quy tắc không phụ thuộc stack, còn ví dụ dùng React, Tailwind và shadcn/ui. `component-libraries.md` hướng dẫn cho Ant Design, MUI và Vue với Element Plus, và HTML một file dùng Tailwind CDN cũng được hỗ trợ.
+**Không dùng React thì có được không?** Được. Các quy tắc không phụ thuộc stack, còn ví dụ dùng React, Tailwind và shadcn/ui. `component-libraries.md` hướng dẫn cho Ant Design, MUI, Vue với Element Plus và Angular Material, và HTML một file dùng Tailwind CDN cũng được hỗ trợ.
 
 ## Đóng góp
 

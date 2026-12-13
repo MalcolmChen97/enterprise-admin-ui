@@ -292,7 +292,7 @@ The skills work together. Use an aesthetics skill for the marketing site and thi
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-**Does it work without React?** Yes. The rules are stack-neutral. `component-libraries.md` covers Angular Material and Vue with Element Plus alongside the React libraries. The skill also covers single-file HTML with the Tailwind CDN.
+**Does it work without React?** Yes. The rules are stack-neutral, and the examples use React, Tailwind and shadcn/ui. `component-libraries.md` covers Ant Design, MUI, Vue with Element Plus and Angular Material, and single-file HTML with the Tailwind CDN is covered too.
 
 ## Contributing
 

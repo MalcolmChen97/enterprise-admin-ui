@@ -6,19 +6,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 - Icons. The skill now finds the icon set the project already uses (an icon font, a package such as lucide-react or `@ant-design/icons`, an SVG sprite) and keeps using it, instead of assuming lucide. Header, toolbar, bulk-bar and menu actions carry an icon and a label, form and dialog buttons stay text only, and icon-only controls are named. Empty, no-results, not-found and no-permission states show one muted icon, while errors keep their danger tone. A task on some screens follows how the app's other screens use icons. The new `references/icons.md` has the rules and an action and icon map for lucide, Ant Design, MUI, Element Plus, Font Awesome and Material Symbols, with every name checked against its package. `DESIGN.md` gains an Icons section, `references/anti-patterns.md` a new `icon-soup` tell, and the list, detail and form templates now show the icons.
+- `references/component-libraries.md` has an Angular Material section (Angular Material 22): 40px table rows set once in the theme, a paginator with range, total and page sizes kept in the URL, labels above fields in new forms, and confirmation dialogs that open on Cancel. Thanks @Aaditya1305 (#57).
 
 ### Fixed
 - The Codex plugin marketplace listed no plugin. Codex installs a plugin from a subfolder of the marketplace and copies only that folder. The marketplace entry now points at `skills/`, and its manifest `skills/.codex-plugin/plugin.json` names the skill folder. `codex plugin marketplace add vietIT2002/enterprise-admin-ui`, then `codex plugin add enterprise-admin-ui@enterprise-admin-ui`, now installs the skill (tested with Codex CLI 0.175). A test checks the layout and the manifest's version.
 
 ### Docs
-- `references/data-formatting.md` has a ko-KR profile for won, Seoul time, business registration numbers and Hangul name search (#50).
-- `references/data-formatting.md` has a ja-JP profile for yen, Tokyo time, invoice registration numbers and width-aware search (#34).
-- Add Angular Material guidance for table density, pagination, forms and confirmations.
 - `references/data-formatting.md` has a de-DE profile for German number, currency and date formats, Berlin time, phone and VAT identifiers, and name sorting and search. Thanks @friedman-max (#41).
-- `references/data-formatting.md` has a fr-FR profile for French formatting, Paris time, SIREN and SIRET, and search for names with `œ` (#44).
 - `references/data-formatting.md` has a zh-CN profile: CNY, chart axes in 万 and 亿, dates and times in `Asia/Shanghai`, and pinyin sorting and search. Thanks @felix-windsor (#42).
-- `references/data-formatting.md` has a pt-BR profile for Brazilian numbers, BRL, dates, São Paulo time, CPF and CNPJ, and accent-insensitive search (#43).
 - `references/data-formatting.md` has an en-GB profile beside the vi-VN one: numbers, GBP, dates and times in `Europe/London`, relative time, phone and VAT numbers, sorting and accent-insensitive search. Thanks @Sjehd (#27).
+- `references/data-formatting.md` has a pt-BR profile: BRL, São Paulo time, CPF and CNPJ (including the alphanumeric CNPJ from July 2026), and accent-insensitive search. Thanks @Aaditya1305 (#53).
+- `references/data-formatting.md` has a fr-FR profile: the narrow no-break spaces in numbers, EUR, Paris time, SIREN, SIRET and the French VAT number, and search for names with `œ`. Thanks @Aaditya1305 (#54).
+- `references/data-formatting.md` has a ko-KR profile: KRW, chart axes in 만 and 억, Seoul time on a 24-hour clock, business registration numbers, and Hangul and initial-consonant search. Thanks @Aaditya1305 (#55).
+- `references/data-formatting.md` has a ja-JP profile: JPY, chart axes in 万 and 億, Tokyo time, the Japanese era calendar, invoice registration numbers, and width-insensitive search. Thanks @Aaditya1305 (#56).
 - The GitHub Action example in `docs/audit.md` pins `@v0.7.1`.
 - The READMEs have a table of the agents the skill was tested on. Codex CLI 0.175 (gpt-6.1-sol) loaded the skill on its own for 20/20 management-screen prompts and 0/10 landing-page prompts, as Claude Code did. With the skill named, it built a list and reviewed a page, ran the audit and fixed what it reported. `docs/results.md` has the details, and Cursor and Copilot are still not measured.
 

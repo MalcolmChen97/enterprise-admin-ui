@@ -243,7 +243,7 @@ skills/enterprise-admin-ui/
 | `accessibility.md` | 面向管理后台界面的 WCAG 2.2 AA 检查清单 |
 | `anti-patterns.md` | 24 个“AI 模板”痕迹，每个都附带修复方法和检测方式 |
 | `react-shadcn.md` | TanStack Table、react-hook-form + zod、URL 状态、shadcn Sidebar |
-| `component-libraries.md` | Ant Design、MUI Data Grid 以及使用 Element Plus 的 Vue：表格、分页、表单、状态和确认对话框对应的属性 |
+| `component-libraries.md` | Ant Design、MUI Data Grid、使用 Element Plus 的 Vue 以及 Angular Material：表格、分页、表单、状态和确认对话框对应的属性 |
 | `reports-print.md` | 报表（期间、对比、合计、导出）与可打印单据（发票、工资单） |
 | `calendars.md` | 请假、排班与预约日历：周起始日、跨天条、在岗人数、键盘网格 |
 | `boards.md` | 看板：列与上限、无需拖拽即可移动卡片、侧边详情面板 |
@@ -292,7 +292,7 @@ skills/enterprise-admin-ui/
 
 每个版本的变化详见 [CHANGELOG.md](CHANGELOG.md)。
 
-**不用 React 也能用吗？** 可以。规则本身与技术栈无关，示例使用的是 React、Tailwind 和 shadcn/ui。`component-libraries.md` 介绍了 Ant Design、MUI 以及使用 Element Plus 的 Vue，使用 Tailwind CDN 的单文件 HTML 同样适用。
+**不用 React 也能用吗？** 可以。规则本身与技术栈无关，示例使用的是 React、Tailwind 和 shadcn/ui。`component-libraries.md` 介绍了 Ant Design、MUI、使用 Element Plus 的 Vue 以及 Angular Material，使用 Tailwind CDN 的单文件 HTML 同样适用。
 
 ## 参与贡献
 
