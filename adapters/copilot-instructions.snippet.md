@@ -8,6 +8,7 @@ Every screen ships with:
 
 - **States:** every list and section that shows data has an empty state with its next action, a skeleton while loading, and an inline error with Retry, reachable through `?state=` (States).
 - **One primary action** in the header, for the main task: "Renew contract" on a contract, "Create order" on orders.
+- **Icons:** the project's own icon set. Header, toolbar and row-menu actions carry an icon and a label, form and dialog buttons stay text only, icon-only buttons are named, and empty and not-found states show one muted icon. A task on some screens follows how the app's other screens use icons instead (`references/icons.md`).
 - **Confirmation** for delete, terminate and cancel. The dialog names the record and the consequence, and focus starts on Cancel.
 - **Single-line rows:** name and code go in separate columns, never stacked in one cell.
 - **Dates that matter** show the absolute date and the time left in words ("Expires 28/02/2027 · in 56 days"). Overdue and due-soon items come first.
@@ -25,7 +26,7 @@ Foundations:
 - **Surfaces:** Page and cards white or slate-50; cards have a 1px border and no shadow; shadows belong to menus, popovers, dialogs and toasts
 - **Shell:** Light neutral sidebar with a subtle active background; the single accent colour marks primary buttons, links, focus and selection: DESIGN.md's accent, or `#1d4ed8` (blue-700) when DESIGN.md has none
 - **Status:** One vocabulary for the whole app, five tones, always with text: neutral (Draft, Archived), info (Pending, In progress), success (Completed, Paid), warning (Due soon, Needs attention), danger (Failed, Rejected, Overdue). Map every entity status to a tone in DESIGN.md.
-- **Icons:** One icon set (lucide with shadcn), 16px
+- **Icons:** The project's icon set (`references/icons.md`); lucide when it has none. 16px beside text, 32–40px above an empty or not-found message
 
 Replace these template tells:
 
@@ -41,6 +42,7 @@ Before you finish a screen, confirm:
 - Save stays enabled until submit; the error summary and unsaved-changes warning exist
 - Filters show as chips with Clear all; the bulk bar offers "Select all N matching"
 - Destructive actions name the object and the impact
+- Actions use the project's icon set, the same icon for the same action; icon-only buttons are named
 - Records show who changed them and when
 - Unavailable actions say why
 - Dashboard deltas state their period; attention items link to filtered lists

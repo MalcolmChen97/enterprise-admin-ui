@@ -217,8 +217,8 @@ Ví dụ:
 
 ```
 skills/enterprise-admin-ui/
-├─ SKILL.md            260 dòng: quy trình, công thức trang, trạng thái, lưu, bảng, nền tảng, Review mode
-├─ references/         18 file, chỉ nạp khi tác vụ cần
+├─ SKILL.md            263 dòng: quy trình, công thức trang, trạng thái, lưu, bảng, nền tảng, Review mode
+├─ references/         19 file, chỉ nạp khi tác vụ cần
 ├─ scripts/audit.js    audit chạy trên trình duyệt, không cần thư viện ngoài, 25 quy tắc, điểm 0–100
 ├─ scripts/audit-cli.mjs  chạy audit từ terminal bằng Chrome hoặc Edge chạy ngầm, không cần thư viện ngoài; --states và --checks kiểm tra trạng thái và hành vi, --consistency so sánh các trang
 └─ assets/
@@ -235,6 +235,7 @@ skills/enterprise-admin-ui/
 | `feedback-states.md` | trạng thái trống, đang tải và lỗi, khi nào dùng toast hay banner, xác nhận, tác vụ chạy lâu |
 | `permissions-audit.md` | vai trò, phê duyệt, lịch sử thay đổi, bộ từ vựng trạng thái |
 | `navigation-layout.md` | khung ứng dụng, sidebar, header trang, breadcrumb, điều hướng trang cài đặt |
+| `icons.md` | Bộ icon của dự án, nút nào có icon, bảng hành động–icon, icon font |
 | `dashboards-charts.md` | dashboard vận hành, ô KPI, chọn loại biểu đồ |
 | `tokens.md` | áp dụng token trong shadcn, Tailwind v3/v4 hoặc CSS thuần |
 | `data-formatting.md` | số, tiền, ngày, múi giờ, giá trị trống, bộ quy ước vi-VN |
@@ -277,7 +278,7 @@ Các skill này dùng kết hợp được với nhau. Dùng một skill thẩm 
 
 **Skill có xung đột với design system của bạn không?** Không. Design system từ thư viện hoặc bộ kit nội bộ luôn được ưu tiên. Theme do chính dự án định nghĩa cũng được giữ, trừ các giá trị mang dấu hiệu template, như phần [Phạm vi](#phạm-vi-và-design-system-của-bạn) đã mô tả. File `DESIGN.md` trong dự án ghi lại màu nhấn, mật độ và bộ từ vựng trạng thái của bạn, và skill đọc file này trước tiên.
 
-**Skill tốn bao nhiêu token?** `SKILL.md` dài 260 dòng (khoảng 24 KB, tầm 6k token). Các file tham khảo chỉ được nạp khi tác vụ cần, ví dụ `tables.md` khi làm bảng.
+**Skill tốn bao nhiêu token?** `SKILL.md` dài 263 dòng (khoảng 26 KB, tầm 6k token). Các file tham khảo chỉ được nạp khi tác vụ cần, ví dụ `tables.md` khi làm bảng.
 
 **Skill chạy gì trên máy tôi, và dữ liệu có bị gửi ra ngoài không?** Bản thân skill là các file Markdown mà agent đọc. Audit mà skill yêu cầu agent chạy sẽ mở Chrome hoặc Edge đã cài ở chế độ chạy ngầm với một profile tạm, không tự gửi gì tới bất kỳ địa chỉ nào, và in báo cáo ra terminal. Audit chỉ bấm Xóa khi có `--disposable`, dành cho dữ liệu giả. Các template trang tải Tailwind từ CDN khi có mạng; `templates.css` đặt cạnh chúng giữ style khi không có mạng. [Audit chạy những gì trên máy bạn](docs/audit.md#what-runs-on-your-machine)
 

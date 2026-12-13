@@ -217,8 +217,8 @@ agy plugin install https://github.com/vietIT2002/enterprise-admin-ui
 
 ```
 skills/enterprise-admin-ui/
-├─ SKILL.md            260 行：工作流程、页面规范做法、状态、保存、表格、基础规范、审查模式
-├─ references/         18 个文件，仅在任务需要时加载
+├─ SKILL.md            263 行：工作流程、页面规范做法、状态、保存、表格、基础规范、审查模式
+├─ references/         19 个文件，仅在任务需要时加载
 ├─ scripts/audit.js    无依赖的浏览器审计脚本，25 条规则，评分 0–100
 ├─ scripts/audit-cli.mjs  在终端中用无头 Chrome 或 Edge 运行审计，无需依赖；--states 和 --checks 检查状态与行为，--consistency 比较多个页面
 └─ assets/
@@ -235,6 +235,7 @@ skills/enterprise-admin-ui/
 | `feedback-states.md` | 空状态、加载状态和错误状态，toast 与横幅提示的取舍，二次确认，耗时任务 |
 | `permissions-audit.md` | 角色、审批、审计记录、状态用语 |
 | `navigation-layout.md` | 应用外壳、侧边栏、页头、面包屑、设置页导航 |
+| `icons.md` | 项目图标集、哪些控件带图标、操作与图标对照表、图标字体 |
 | `dashboards-charts.md` | 运营仪表盘、KPI 卡片、图表选型 |
 | `tokens.md` | 在 shadcn、Tailwind v3/v4 或纯 CSS 中应用 token |
 | `data-formatting.md` | 数字、金额、日期、时区、空值，以及一套 vi-VN 配置 |
@@ -277,7 +278,7 @@ skills/enterprise-admin-ui/
 
 **它会和我的设计系统冲突吗？** 不会。来自组件库或内部套件的设计系统始终优先。项目自行定义的主题同样会保留，只有其中的模板痕迹取值例外，详见[适用范围](#适用范围与你的设计系统)。项目中的 `DESIGN.md` 记录了你的强调色、密度和状态用语，技能会首先读取它。
 
-**会消耗多少 token？** `SKILL.md` 共 260 行（约 24 KB，大约 6k token）。参考文档只在任务需要时加载，例如做表格时才加载 `tables.md`。
+**会消耗多少 token？** `SKILL.md` 共 263 行（约 26 KB，大约 6k token）。参考文档只在任务需要时加载，例如做表格时才加载 `tables.md`。
 
 **它会在我的机器上运行什么？数据会离开我的机器吗？** 技能本身是供 Agent 阅读的 Markdown。它让 Agent 运行的审计会以无头模式启动你已安装的 Chrome 或 Edge，使用一次性的临时配置文件，自身不向任何地址发送数据，并把报告打印在终端里。只有加上 `--disposable`（用于模拟数据）时，它才会点击“删除”。页面模板在联网时从 CDN 加载 Tailwind；旁边的 `templates.css` 让它们离线也有样式。[它在你的机器上运行什么](docs/audit.md#what-runs-on-your-machine)
 

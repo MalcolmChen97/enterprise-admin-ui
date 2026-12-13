@@ -107,7 +107,33 @@ Cards and panels use a 1px border and no shadow. Only menus, popovers, dialogs a
 
 ## Components
 
-Build on the project's component library (shadcn/ui unless stated otherwise) and the tokens in `tokens.css`. One icon set (lucide).
+Build on the project's component library (shadcn/ui unless stated otherwise) and the tokens in `tokens.css`. Icons: see Icons.
+
+## Icons
+
+| | This app |
+|---|---|
+| Icon set | lucide-react (replace with the set the project already uses: an icon font, `@ant-design/icons`, an SVG sprite…) |
+| In code | `<Plus className="size-4" aria-hidden="true" />` before the label |
+| Sizes | 16px beside text, 20px for top-bar icon buttons, 32–40px above an empty or not-found message |
+| Buttons | Header, toolbar, bulk-bar and menu actions: icon + label. Form and dialog buttons: text only. Compact repeated controls: icon only, with `aria-label` and `title`. A task on some screens follows the other screens. |
+
+The same action always uses the same icon:
+
+| Action | Icon |
+|---|---|
+| Create | `plus` |
+| Edit | `pencil` |
+| View | `eye` |
+| Delete | `trash` |
+| Export | `file-down` |
+| Import | `file-up` |
+| Print | `printer` |
+| Filter | `funnel` |
+| Refresh | `refresh-cw` |
+| Search | `search` |
+| More actions | `ellipsis` |
+| Close | `x` |
 
 ## Shared patterns
 

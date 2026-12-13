@@ -217,8 +217,8 @@ Examples:
 
 ```
 skills/enterprise-admin-ui/
-├─ SKILL.md            260 lines: workflow, page recipes, states, saving, tables, foundations, Review mode
-├─ references/         18 files, loaded only when the task needs them
+├─ SKILL.md            263 lines: workflow, page recipes, states, saving, tables, foundations, Review mode
+├─ references/         19 files, loaded only when the task needs them
 ├─ scripts/audit.js    dependency-free browser audit, 25 rules, score 0–100
 ├─ scripts/audit-cli.mjs  runs the audit from a terminal in headless Chrome or Edge, no dependencies; --states and --checks test the states and behaviour, --consistency compares pages
 └─ assets/
@@ -235,6 +235,7 @@ skills/enterprise-admin-ui/
 | `feedback-states.md` | empty, loading and error states, toasts vs banners, confirmations, long jobs |
 | `permissions-audit.md` | roles, approvals, audit history, status vocabulary |
 | `navigation-layout.md` | app shell, sidebar, page header, breadcrumbs, settings navigation |
+| `icons.md` | Icon set, which controls carry an icon, action–icon map, icon fonts |
 | `dashboards-charts.md` | operational dashboards, KPI tiles, chart choice |
 | `tokens.md` | applying tokens in shadcn, Tailwind v3/v4 or plain CSS |
 | `data-formatting.md` | numbers, money, dates, time zones, empty values, a vi-VN profile |
@@ -277,7 +278,7 @@ The skills work together. Use an aesthetics skill for the marketing site and thi
 
 **Will it fight my design system?** No. A design system from a library or an internal kit always wins. A theme your project defines itself is kept too, apart from its template-tell values, as [Scope](#scope-and-your-design-system) describes. A `DESIGN.md` in the project records your accent, density and status vocabulary, and the skill reads it first.
 
-**How many tokens does it cost?** `SKILL.md` is 260 lines (about 24 KB, roughly 6k tokens). References load only when the task needs them, for example `tables.md` for a table.
+**How many tokens does it cost?** `SKILL.md` is 263 lines (about 26 KB, roughly 6k tokens). References load only when the task needs them, for example `tables.md` for a table.
 
 **What does it run on my machine, and does any data leave it?** The skill is Markdown that your agent reads. The audit it asks the agent to run starts your installed Chrome or Edge in headless mode with a throwaway profile, sends nothing to any address of its own, and prints its report in the terminal. It clicks Delete only with `--disposable`, for mock data. The page templates load Tailwind from its CDN when online; `templates.css` beside them styles them without it. [What runs on your machine](docs/audit.md#what-runs-on-your-machine)
 
