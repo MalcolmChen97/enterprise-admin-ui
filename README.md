@@ -241,7 +241,7 @@ skills/enterprise-admin-ui/
 | `data-formatting.md` | numbers, money, dates, time zones, empty values, a vi-VN profile |
 | `bulk-import-export.md` | select all matching, partial failures, CSV import, export |
 | `accessibility.md` | WCAG 2.2 AA checklist for admin screens |
-| `anti-patterns.md` | 23 "AI template" tells, each with its fix and a way to detect it |
+| `anti-patterns.md` | 24 "AI template" tells, each with its fix and a way to detect it |
 | `react-shadcn.md` | TanStack Table, react-hook-form + zod, URL state, shadcn Sidebar |
 | `component-libraries.md` | Ant Design, MUI Data Grid and Vue with Element Plus: props for tables, pagination, forms, states and confirmations |
 | `reports-print.md` | reports (periods, comparisons, totals, export) and printable documents (invoices, payslips) |

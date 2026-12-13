@@ -92,3 +92,40 @@ test('DESIGN.template.md records the icon set', () => {
   assert.match(icons, /^\| Action \| Icon \|/m, 'action table header');
   assert.ok(!section(template, '## Components').includes('(lucide)'), 'Components no longer hard-codes lucide');
 });
+
+test('feedback-states: states carry the right icon', () => {
+  const states = read('references/feedback-states.md');
+  assert.ok(!states.includes('No illustration larger than 64px'), 'the 64px line is gone');
+  assert.ok(states.includes('32–40px'), 'illustration size');
+  const props = states.match(/type EmptyStateProps[\s\S]*?\n\n/);
+  assert.ok(props, 'EmptyStateProps type');
+  assert.ok(props[0].includes('icon: ComponentType'), 'EmptyStateProps takes an icon');
+  assert.ok(states.includes('danger tone'), 'errors keep the danger tone');
+});
+
+test('tables: visible row actions and the row menu', () => {
+  const tables = read('references/tables.md');
+  assert.ok(tables.includes('Edit (pencil)'), 'unambiguous visible row icons');
+  assert.match(tables, /Delete[^.\n]*menu/, 'Delete stays in the menu');
+  assert.ok(tables.includes('icons.md'), 'links icons.md');
+});
+
+test('component-libraries: each library keeps its icon package', () => {
+  const libs = read('references/component-libraries.md');
+  for (const pkg of ['@ant-design/icons', '@mui/icons-material', '@element-plus/icons-vue']) assert.ok(libs.includes(pkg), pkg);
+});
+
+test('anti-patterns: icon-soup is a tell and is indexed', () => {
+  const anti = read('references/anti-patterns.md');
+  assert.match(anti, /^### icon-soup$/m, 'entry heading');
+  const index = anti.split('\n').find((l) => l.includes('[emoji-icon](#emoji-icon)'));
+  assert.ok(index && index.includes('[icon-soup](#icon-soup)'), 'indexed next to emoji-icon');
+  const entry = anti.slice(anti.indexOf('### icon-soup'), anti.indexOf('\n### ', anti.indexOf('### icon-soup') + 1));
+  assert.ok(entry.includes('icons.md'), 'entry links icons.md');
+});
+
+test('navigation and filters point to icons.md', () => {
+  for (const path of ['references/navigation-layout.md', 'references/filters-search.md']) {
+    assert.ok(read(path).includes('icons.md'), `${path} links icons.md`);
+  }
+});

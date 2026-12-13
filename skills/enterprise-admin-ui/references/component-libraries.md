@@ -11,7 +11,7 @@ Read this when the screens are built with Ant Design (antd 6), MUI (Material UI 
 
 ## What to keep and what to set
 
-- Keep the library's components and icons and the project's theme. A list stays the library's table, not a hand-built `<table>`. A change of look (colour, radius, shadow, font) is made once in the theme (`ConfigProvider theme`, `createTheme`, Element Plus SCSS variables), never on one screen with `style`, `sx` or `!important`.
+- Keep the library's components, its icon package and the project's theme. The icons come from `@ant-design/icons` (`PlusOutlined`, `DeleteOutlined`…), `@mui/icons-material` (`Add`, `Delete`…) or `@element-plus/icons-vue` (`Plus`, `Delete`…); which controls carry one and the icon for each action are in `icons.md`. The library's empty picture gives way to one 40px icon: Ant `Empty` through `image`, Element Plus `el-empty` through the `#image` slot. A list stays the library's table, not a hand-built `<table>`. A change of look (colour, radius, shadow, font) is made once in the theme (`ConfigProvider theme`, `createTheme`, Element Plus SCSS variables), never on one screen with `style`, `sx` or `!important`.
 - The layout, state and saving rules apply in full, through props: range, total and page size on the pager, right-aligned numbers, 40px rows, labels above fields, a confirmation that names the record, and empty, loading and error states inside the table.
 - The library's theme defaults stay (SKILL.md Scope and precedence). When you create the theme of a new app, use the values under Theme in each section; map an existing theme with `tokens.md` (Mapping to existing design systems).
 - These defaults break a layout or behaviour rule. Override them with a prop on every screen, or once in the theme's default props:
@@ -41,7 +41,8 @@ Read this when the screens are built with Ant Design (antd 6), MUI (Material UI 
 
 ```tsx
 import { useEffect, useState, type Key } from 'react'
-import { Alert, App, Button, Empty, Skeleton, Table, type TableProps } from 'antd'
+import { DeleteOutlined, EllipsisOutlined, FileSearchOutlined, ShoppingCartOutlined } from '@ant-design/icons'
+import { Alert, App, Button, Dropdown, Empty, Skeleton, Table, type TableProps } from 'antd'
 import { formatAmount, formatNumber } from '@/lib/format'
 import { useOrderFilters } from './order-params' // react-shadcn.md
 type Order = { id: string; number: string; customer: string; total: number }
@@ -64,12 +65,13 @@ export function OrdersTable({ rows, total, pending, failed, refetching, locale, 
     { title: 'Customer', dataIndex: 'customer' },
     { title: 'Total (VND)', dataIndex: 'total', align: 'right', className: 'tabular-nums', render: (v: number) => formatAmount(v, 'VND', locale) },
     { title: 'Actions', key: 'actions', align: 'right',
-      render: (_, o) => <Button size="small" danger aria-label={`Delete order ${o.number}`} onClick={() => confirmDelete(o)}>Delete</Button> },
+      render: (_, o) => <Dropdown trigger={['click']} menu={{ items: [{ key: 'delete', danger: true, icon: <DeleteOutlined />, label: 'Delete', onClick: () => confirmDelete(o) }] }}>
+        <Button size="small" type="text" icon={<EllipsisOutlined />} aria-label={`Actions for order ${o.number}`} title={`Actions for order ${o.number}`} /></Dropdown> },
   ]
   const emptyText = pending ? <Skeleton active title={false} paragraph={{ rows: 6 }} />
     : failed ? <Alert type="error" showIcon title="Couldn't load orders. Check your connection and try again." action={<Button size="small" onClick={refetch}>Retry</Button>} />
-    : filtered ? <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No orders match these filters"><Button onClick={clearAll}>Clear filters</Button></Empty>
-    : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No orders yet. Orders from every channel appear here."><Button type="primary" onClick={onCreate}>Create order</Button></Empty>
+    : filtered ? <Empty image={<FileSearchOutlined aria-hidden style={{ fontSize: 40 }} />} styles={{ image: { height: 40 } }} description="No orders match these filters"><Button onClick={clearAll}>Clear filters</Button></Empty>
+    : <Empty image={<ShoppingCartOutlined aria-hidden style={{ fontSize: 40 }} />} styles={{ image: { height: 40 } }} description="No orders yet. Orders from every channel appear here."><Button type="primary" onClick={onCreate}>Create order</Button></Empty>
   return (<Table<Order> rowKey="id" size="small" columns={columns} dataSource={pending ? [] : rows ?? []} loading={refetching} locale={{ emptyText }}
     rowSelection={{ selectedRowKeys: selected, onChange: setSelected, getCheckboxProps: (o) => ({ 'aria-label': `Select order ${o.number}` }) }}
     pagination={total > 0 && { current: params.page, pageSize: params.size, total, showSizeChanger: true, pageSizeOptions: [25, 50, 100],
@@ -116,18 +118,23 @@ export const Providers = ({ children }: { children: ReactNode }) => (
 - `Table`: `<Table size="small" aria-label="Orders">`, `align="right"` on the numeric `TableCell`s of header and body, and `TablePagination` with `component="div"`, `count`, `page` (zero-based), `rowsPerPage`, `rowsPerPageOptions={[25, 50, 100]}`, `onPageChange` and `onRowsPerPageChange`.
 
 ```tsx
-import { useEffect, useState } from 'react'
-import { Button, Stack, Typography } from '@mui/material'
+import { useEffect, useState, type ComponentType } from 'react'
+import { Alert, Button, Stack, Typography, type SvgIconProps } from '@mui/material'
+import SearchOff from '@mui/icons-material/SearchOff'
+import ShoppingCart from '@mui/icons-material/ShoppingCart'
 import { DataGrid, type GridColDef, type GridRowSelectionModel } from '@mui/x-data-grid'
 import { formatAmount } from '@/lib/format'
 import { useOrderFilters } from './order-params' // react-shadcn.md
 type Action = { label: string; onClick: () => void }
-declare module '@mui/x-data-grid' { interface NoRowsOverlayPropsOverrides { message: string; action: Action } }
+type Icon = ComponentType<SvgIconProps>
+declare module '@mui/x-data-grid' { interface NoRowsOverlayPropsOverrides { message: string; action: Action; icon?: Icon } }
 type Order = { id: string; number: string; customer: string; total: number }
 const none = (): GridRowSelectionModel => ({ type: 'include', ids: new Set() })
-function StateOverlay({ message, action }: { message: string; action: Action }) {
-  return (<Stack alignItems="center" justifyContent="center" spacing={1.5} sx={{ height: '100%' }}>
-    <Typography variant="body2">{message}</Typography><Button variant="outlined" size="small" onClick={action.onClick}>{action.label}</Button></Stack>)
+function StateOverlay({ message, action, icon: Icon }: { message: string; action: Action; icon?: Icon }) {
+  const button = <Button variant="outlined" size="small" onClick={action.onClick}>{action.label}</Button>
+  return (<Stack alignItems="center" justifyContent="center" spacing={1.5} sx={{ height: '100%', px: 2 }}>
+    {Icon ? <><Icon aria-hidden sx={{ fontSize: 40, color: 'text.disabled' }} /><Typography variant="body2">{message}</Typography>{button}</>
+      : <Alert severity="error" action={button}>{message}</Alert>}</Stack>) // an error keeps the danger tone (icons.md)
 }
 type Props = { rows?: Order[]; total: number; pending: boolean; failed: boolean; refetching: boolean; locale: string; refetch: () => void; onCreate: () => void }
 export function OrdersGrid({ rows, total, pending, failed, refetching, locale, refetch, onCreate }: Props) {
@@ -139,8 +146,8 @@ export function OrdersGrid({ rows, total, pending, failed, refetching, locale, r
     { field: 'total', headerName: 'Total (VND)', type: 'number', width: 160, cellClassName: 'tabular-nums', valueFormatter: (v: number) => formatAmount(v, 'VND', locale) },
   ]
   const overlay = failed ? { message: "Couldn't load orders. Check your connection and try again.", action: { label: 'Retry', onClick: refetch } }
-    : filtered ? { message: 'No orders match these filters', action: { label: 'Clear filters', onClick: clearAll } }
-    : { message: 'No orders yet. Orders from every channel appear here.', action: { label: 'Create order', onClick: onCreate } }
+    : filtered ? { message: 'No orders match these filters', action: { label: 'Clear filters', onClick: clearAll }, icon: SearchOff }
+    : { message: 'No orders yet. Orders from every channel appear here.', action: { label: 'Create order', onClick: onCreate }, icon: ShoppingCart }
   return (<DataGrid aria-label="Orders" rows={rows ?? []} columns={columns} rowCount={total} loading={pending || refetching}
     paginationMode="server" sortingMode="server" filterMode="server" pageSizeOptions={[25, 50, 100]}
     paginationModel={{ page: params.page - 1, pageSize: params.size }}
@@ -218,7 +225,7 @@ Element Plus is the example here: a Vue 3 kit made for desktop admin screens, wi
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Close, Search } from '@element-plus/icons-vue'
+import { Close, Search, ShoppingCart } from '@element-plus/icons-vue'
 import { formatAmount, formatNumber } from '@/lib/format' // data-formatting.md
 import { fetchOrders, type Order } from './api' // resolves { rows, total }
 const props = defineProps<{ locale: string }>(), emit = defineEmits<{ create: [] }>()
@@ -266,9 +273,11 @@ const range = computed(() => `${fmt((page.value - 1) * size.value + 1)}–${fmt(
     </el-table-column>
     <template #empty>
       <el-skeleton v-if="loading" :rows="5" animated />
-      <div v-else-if="failed" role="alert">Couldn't load orders. Check your connection and try again. <el-button size="small" @click="load">Retry</el-button></div>
-      <el-empty v-else-if="filtered" description="No orders match these filters"><el-button @click="clearAll">Clear filters</el-button></el-empty>
-      <el-empty v-else description="No orders yet. Orders from every channel appear here."><el-button type="primary" @click="emit('create')">Create order</el-button></el-empty>
+      <el-alert v-else-if="failed" type="error" show-icon :closable="false" title="Couldn't load orders. Check your connection and try again."><el-button size="small" @click="load">Retry</el-button></el-alert>
+      <el-empty v-else-if="filtered" :image-size="40" description="No orders match these filters">
+        <template #image><el-icon :size="40" aria-hidden="true"><Search /></el-icon></template><el-button @click="clearAll">Clear filters</el-button></el-empty>
+      <el-empty v-else :image-size="40" description="No orders yet. Orders from every channel appear here.">
+        <template #image><el-icon :size="40" aria-hidden="true"><ShoppingCart /></el-icon></template><el-button type="primary" @click="emit('create')">Create order</el-button></el-empty>
     </template>
   </el-table>
   <el-pagination v-if="total > 0" :current-page="page" :page-size="size" :page-sizes="[25, 50, 100]" :total="total" layout="slot, ->, sizes, prev, pager, next"

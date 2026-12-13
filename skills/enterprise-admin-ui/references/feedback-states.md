@@ -16,22 +16,23 @@ Read this when you design the empty, loading, error and progress states of a dat
 
 A data region is anything that loads data on its own: a table, a related list on a detail page, a dashboard widget, a chart, an activity feed, a select with remote options. Without this skill, agents failed here: states were missing on 4 of 8 briefs, and 0 of 2 reviewed dashboards had per-widget loading or empty states. Design every row of this matrix for every region, and use the region's own entity in the copy.
 
-| State | Cause | Show | Example copy |
-|---|---|---|---|
-| First use | The entity has no records at all | One sentence on what belongs here + the primary action | "No orders yet. Orders from every channel appear here." · `Create order` |
-| No results | Records exist, filters or search hide them | Say what was searched + `Clear filters`; no create button as the main action | "No orders match these filters." · `Clear filters` |
-| Loading | First request in flight | Skeleton in the final layout (see thresholds) | no text; `aria-busy` |
-| Error | Request failed | What failed + `Retry`; keep data that is still valid, dimmed. On a record or document page, also a link back to the list | "Couldn't load orders. Check your connection and try again." · `Retry` |
-| Not found | A record or document page's record does not exist (deleted, or a wrong link) | Say so with its number + a link back to the list; no Retry, never the page template with blank fields | "Order SO-1043 does not exist. It may have been deleted." · `Back to orders` |
-| Partial failure | Some parts loaded, some did not | Show what loaded; mark the failed part in place with its own Retry | "Revenue couldn't be loaded." · `Retry` (other widgets stay) |
-| Degraded / offline | A dependency is down or the browser is offline | Keep navigation and cached data; one banner names the effect; hide figures you cannot compute instead of showing 0 [Primer] | "Showing data from 15:40. Live updates are paused." |
-| No permission | The role cannot see the region | Say why and who can grant access | "You don't have access to payroll. Ask an administrator for the HR role." |
+| State | Cause | Show | Icon (`icons.md`) | Example copy |
+|---|---|---|---|---|
+| First use | The entity has no records at all | One sentence on what belongs here + the primary action | The entity's icon, 32–40px, muted | "No orders yet. Orders from every channel appear here." · `Create order` |
+| No results | Records exist, filters or search hide them | Say what was searched + `Clear filters`; no create button as the main action | `search-x`, 32–40px, muted | "No orders match these filters." · `Clear filters` |
+| Loading | First request in flight | Skeleton in the final layout (see thresholds) | none | no text; `aria-busy` |
+| Error | Request failed | What failed + `Retry`; keep data that is still valid, dimmed. On a record or document page, also a link back to the list | Error icon, 16–20px, leading the sentence, danger tone | "Couldn't load orders. Check your connection and try again." · `Retry` |
+| Not found | A record or document page's record does not exist (deleted, or a wrong link) | Say so with its number + a link back to the list; no Retry, never the page template with blank fields | `file-question-mark`, 32–40px, muted | "Order SO-1043 does not exist. It may have been deleted." · `Back to orders` |
+| Partial failure | Some parts loaded, some did not | Show what loaded; mark the failed part in place with its own Retry | Error icon, 16px, in place | "Revenue couldn't be loaded." · `Retry` (other widgets stay) |
+| Degraded / offline | A dependency is down or the browser is offline | Keep navigation and cached data; one banner names the effect; hide figures you cannot compute instead of showing 0 [Primer] | The banner's icon | "Showing data from 15:40. Live updates are paused." |
+| No permission | The role cannot see the region | Say why and who can grant access | `lock`, 32–40px, muted | "You don't have access to payroll. Ask an administrator for the HR role." |
 
 - First use and no results are different states with different words and actions. A table that shows "No data" for both fails the user in one of them [Carbon, Ant].
 - Keep the region's frame (table header, card title, tab) visible in every state, and put the message in the body so the user keeps the column context [Ant].
-- Empty states are 1 sentence, a primary action and at most one secondary link to documentation. No illustration larger than 64px; this is an app, not a marketing page.
+- Empty states are 1 sentence, a primary action and at most one secondary link to documentation. A state with nothing else to show (first use, no results, not found, no permission) has one icon from the project's set above the sentence: 32–40px, one muted colour, `aria-hidden="true"` (`icons.md`). No larger picture, multicolour illustration or tinted icon square; this is an app, not a marketing page.
+- Errors keep the danger tone: a tinted `role="alert"` message with a 16–20px error icon leading the sentence, never a grey illustration. An error over data that is still valid stays an inline banner above the dimmed data.
 - Related lists on a detail page have their own empty state with the next step: "No contacts yet · Add contact".
-- The empty state of a dashboard widget says what the widget measures and why it is empty: "No late shipments in the last 7 days" is a good result, so it gets the success tone (`bg-success-subtle text-success-subtle-foreground`), not an apology.
+- The empty state of a dashboard widget says what the widget measures and why it is empty: "No late shipments in the last 7 days" is a good result, so it gets the success tone (`bg-success-subtle text-success-subtle-foreground`) and a `circle-check` icon, not an apology.
 - An error never shows a raw status code or stack trace. Offer "Copy details" or a reference ID for support when the server provides one.
 - The first load uses a skeleton. A refetch (new sort, page or filter) keeps the old rows at `opacity-60` with `aria-busy="true"` rather than flashing a skeleton [NN/g].
 - Hide counts you cannot know; never show "0" for an unavailable figure [Primer].
@@ -125,19 +126,21 @@ Pre-run preview: show per-row errors and the error count before the job starts (
 `EmptyState` takes a `variant` so first use and no results cannot be mixed up; `TableSkeleton` keeps the table header and renders rows at the final height. The table's always-rendered result-count region (`role="status"`, see `filters-search.md`) announces the empty state, so `EmptyState` carries no live role of its own.
 
 ```tsx
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TableBody, TableCell, TableRow } from '@/components/ui/table'
 
 type EmptyStateProps =
-  | { variant: 'first-use'; entity: string; description: string; actionLabel: string; onAction: () => void }
-  | { variant: 'no-results'; entity: string; onClear: () => void }
+  | { variant: 'first-use'; icon: ComponentType<{ className?: string }>; entity: string; description: string; actionLabel: string; onAction: () => void }
+  | { variant: 'no-results'; icon: ComponentType<{ className?: string }>; entity: string; onClear: () => void }
 
 export function EmptyState(props: EmptyStateProps) {
   const first = props.variant === 'first-use'
+  const Icon = props.icon
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+      <Icon className="size-10 text-muted-foreground" aria-hidden="true" />
       <p className="text-base font-medium text-foreground">
         {first ? `No ${props.entity} yet` : `No ${props.entity} match these filters`}
       </p>
@@ -168,5 +171,5 @@ export function TableSkeleton({ columns, rows = 8 }: { columns: ReactNode[]; row
 }
 
 // Usage inside the table body: show the message in one cell that spans all columns.
-// <TableRow><TableCell colSpan={cols}><EmptyState variant="no-results" entity="orders" onClear={clear} /></TableCell></TableRow>
+// <TableRow><TableCell colSpan={cols}><EmptyState variant="no-results" icon={SearchX} entity="orders" onClear={clear} /></TableCell></TableRow>
 ```

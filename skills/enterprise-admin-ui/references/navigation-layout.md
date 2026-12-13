@@ -49,7 +49,7 @@ Order, top to bottom [Polaris, Atlassian, Primer]:
 4. **Tabs or filter bar** directly under, with a bottom border.
 
 - The title is never truncated. A list page uses the plural object type ("Orders"); a record page uses the record's name.
-- **Actions:** one primary button (verb + noun: "Create order") and an overflow menu (⋯) for the rest. A list page may also show Import and Export as secondary outline buttons [Polaris]; a record page shows the primary action and the overflow menu only. At most 3 visible buttons in total `[inferred]`.
+- **Actions:** one primary button (verb + noun: "Create order") and an overflow menu (⋯) for the rest. A list page may also show Import and Export as secondary outline buttons [Polaris]; a record page shows the primary action and the overflow menu only. At most 3 visible buttons in total `[inferred]`. Header buttons carry an icon and a label, and the overflow menu trigger is an icon-only button named after the record ("More actions for SO-1043"); the icon for each action comes from the map in `icons.md`.
 - Place the primary action at the far right of the title row, with secondary actions to its left. On a full-page form, finalizing actions live in a sticky bottom bar (`sticky bottom-0 border-t bg-card`, no shadow), Cancel then Save at the right, with one emphasized button [Fiori].
 - One header per page; never inside a dialog [Polaris, Primer].
 - The header is not sticky by default. A record page with long tabs may stick the title row (48px) and the tab list only.
@@ -114,7 +114,7 @@ Baseline without this skill: grouped left navigation was missing on settings pag
 - Show the switcher only when the user can belong to several organisations. Organisation logos are allowed (they are organisations); without a logo, show the name only.
 - Switching reloads the data and returns to the module's list page, because a record ID from the old tenant is invalid. Announce the change in `role="status"`.
 - **User menu:** far right of the header. The trigger is a 32px avatar button with the accessible name "Account menu" (people get avatars). The menu shows name and email, then Profile, Preferences, Keyboard shortcuts, Help, and `Sign out` last, separated.
-- **Notifications** and **help** are icon buttons left of the user menu, each at least 32px with a name, and a count badge that has a text alternative ("3 unread notifications").
+- **Notifications** and **help** are icon buttons left of the user menu, each at least 32px with a 20px icon and a name (`aria-label` and `title`), and a count badge that has a text alternative ("3 unread notifications").
 - Impersonation and degraded-service banners sit above the header (see `permissions-audit.md`).
 
 ## Responsive behaviour

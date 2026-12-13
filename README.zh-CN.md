@@ -241,7 +241,7 @@ skills/enterprise-admin-ui/
 | `data-formatting.md` | 数字、金额、日期、时区、空值，以及一套 vi-VN 配置 |
 | `bulk-import-export.md` | 全选所有匹配项、部分失败、CSV 导入、导出 |
 | `accessibility.md` | 面向管理后台界面的 WCAG 2.2 AA 检查清单 |
-| `anti-patterns.md` | 23 个“AI 模板”痕迹，每个都附带修复方法和检测方式 |
+| `anti-patterns.md` | 24 个“AI 模板”痕迹，每个都附带修复方法和检测方式 |
 | `react-shadcn.md` | TanStack Table、react-hook-form + zod、URL 状态、shadcn Sidebar |
 | `component-libraries.md` | Ant Design、MUI Data Grid 以及使用 Element Plus 的 Vue：表格、分页、表单、状态和确认对话框对应的属性 |
 | `reports-print.md` | 报表（期间、对比、合计、导出）与可打印单据（发票、工资单） |

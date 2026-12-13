@@ -18,9 +18,9 @@ Baseline without this skill: every generated list lacked at least one of chips, 
 
 1. Status tabs or saved views with counts (see below).
 2. Filter row, left to right:
-   - Search field, 280–320px wide, with a search icon and a clear button.
+   - Search field, 280–320px wide, with a leading 16px search icon inside the field (`aria-hidden`) and a clear button (`icons.md`).
    - Two or three visible filters: the ones used most (status, owner, date range). Promote no more than three [Polaris].
-   - A "More filters" button that opens a panel for everything else. The button shows the applied count, "More filters (2)", so hidden filters are never invisible [Carbon, Polaris].
+   - A "More filters" button that opens a panel for everything else. The button shows the applied count, "More filters (2)", so hidden filters are never invisible [Carbon, Polaris]. It carries the filter icon and its label; a chip's remove button is icon only, named "Remove filter Status: Pending".
    - On the far right: Columns menu and density toggle, then Import / Export if they are not in the page header.
 3. Applied chips row (only when something is applied), ending with "Clear all".
 4. The table.

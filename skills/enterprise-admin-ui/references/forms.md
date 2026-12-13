@@ -158,7 +158,7 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { AlertCircle, Loader2 } from 'lucide-react'
+import { CircleExclamationPoint, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -196,7 +196,7 @@ export function CustomerForm({ onSave }: { onSave: (v: Values) => Promise<void> 
         <div key={k} className="max-w-xl space-y-1">
           <Label htmlFor={k}>{label} <span aria-hidden="true">*</span></Label>
           <Input id={k} className="h-8" aria-required="true" aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${k}-error` : undefined} {...register(k)} />
-          {errors[k] && <p id={`${k}-error`} className="flex items-center gap-1 text-sm text-destructive"><AlertCircle className="size-4" aria-hidden="true" />{errors[k]?.message}</p>}
+          {errors[k] && <p id={`${k}-error`} className="flex items-center gap-1 text-sm text-destructive"><CircleExclamationPoint className="size-4" aria-hidden="true" />{errors[k]?.message}</p>}
         </div>))}
       <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-border bg-card py-3">
         <span role="status" className="text-sm text-muted-foreground">{isDirty && (<><span aria-hidden="true" className="mr-1.5 inline-block size-1.5 rounded-full bg-warning" />Unsaved changes</>)}</span>

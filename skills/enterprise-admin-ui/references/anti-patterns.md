@@ -7,7 +7,7 @@ Read this when a screen looks generic or AI-built, before you hand a screen over
 - [Entries](#entries)
   - Header and dashboard: [greeting-header](#greeting-header) · [kpi-strip-above-table](#kpi-strip-above-table) · [kpi-icon-tiles](#kpi-icon-tiles) · [delta-pill-without-period](#delta-pill-without-period) · [pie-donut-gauge](#pie-donut-gauge) · [decorative-chart](#decorative-chart)
   - Images and surfaces: [initials-avatar-non-person](#initials-avatar-non-person) · [gradient](#gradient) · [glass](#glass) · [card-shadow](#card-shadow) · [card-in-card](#card-in-card) · [hover-lift](#hover-lift) · [oversized-radius](#oversized-radius)
-  - Text, icons and colour: [tracked-uppercase-labels](#tracked-uppercase-labels) · [emoji-icon](#emoji-icon) · [rainbow-status](#rainbow-status)
+  - Text, icons and colour: [tracked-uppercase-labels](#tracked-uppercase-labels) · [emoji-icon](#emoji-icon) · [icon-soup](#icon-soup) · [rainbow-status](#rainbow-status)
   - App shell: [navy-sidebar-indigo-accent](#navy-sidebar-indigo-accent) · [sidebar-promo-card](#sidebar-promo-card)
   - Tables and forms: [stacked-table-rows](#stacked-table-rows) · [placeholder-label](#placeholder-label) · [save-disabled-before-submit](#save-disabled-before-submit)
   - States and markup: [demo-state-switcher](#demo-state-switcher) · [hidden-overridden](#hidden-overridden)
@@ -114,8 +114,14 @@ Read this when a screen looks generic or AI-built, before you hand a screen over
 ### emoji-icon
 - **Looks like:** "📦 Orders" in the sidebar, "🚀 Upgrade" on a button, "✅ Paid" in a badge, emoji in headings and empty states.
 - **Why it reads as a template:** Emoji look different on each OS, ignore the text colour and are read out by name ("package Orders") [inferred]; one icon set keeps the screen consistent [Fluent].
-- **Build instead:** lucide icons at 16px (`size-4`) with `aria-hidden="true"`, beside a text label.
+- **Build instead:** icons from the project's set (lucide when it has none) at 16px (`size-4`) with `aria-hidden="true"`, beside a text label (`references/icons.md`).
 - **Detect:** audit `emoji-icon`; `rg -n '[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' src` (`rg` only: `grep -E` has no code-point ranges).
+
+### icon-soup
+- **Looks like:** an icon before every link, in every table cell or column header; icons added to Save, Cancel and dialog buttons of an app whose screens have none; icons on tinted squares or in several colours; a second icon set next to the project's (lucide in a Font Awesome app).
+- **Why it reads as a template:** When every control has an icon, none stands out, and the eye reads the icons instead of the labels [inferred].
+- **Build instead:** The policy in `references/icons.md`: icon and label on header, toolbar, bulk-bar and menu actions; text only on form and dialog buttons (unless the app already puts icons there); icon only, named, on compact repeated controls; one muted icon on empty and not-found states; one icon set.
+- **Detect:** no audit rule; review by eye. `rg -o -N --no-filename "from '(lucide-react|@ant-design/icons|@mui/icons-material[^']*|@element-plus/icons-vue|@heroicons/react[^']*|react-icons[^']*|@tabler/icons-react|@phosphor-icons/react)" src | sort -u` printing more than one package means a second set.
 
 ### rainbow-status
 - **Looks like:** one hue per status: Pending yellow, Processing purple, Shipped blue, Delivered green, Cancelled red, Refunded pink (`bg-purple-100 text-purple-700` …).
