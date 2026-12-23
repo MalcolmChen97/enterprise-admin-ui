@@ -4,16 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [0.8.0] — 2026-12-13
+## [0.8.0] — 2026-12-23
 
-Icons that follow the project, an Angular Material section, a Codex plugin that installs, and seven new locale profiles (en-GB, de-DE, zh-CN, pt-BR, fr-FR, ko-KR, ja-JP). Not re-measured on the benchmark.
+Icons that follow the project, an Angular Material section, a Codex plugin that installs, template dialogs that keep keyboard focus, and seven new locale profiles (en-GB, de-DE, zh-CN, pt-BR, fr-FR, ko-KR, ja-JP). Not re-measured on the benchmark.
 
 ### Added
 - Icons. The skill now finds the icon set the project already uses (an icon font, a package such as lucide-react or `@ant-design/icons`, an SVG sprite) and keeps using it, instead of assuming lucide. Header, toolbar, bulk-bar and menu actions carry an icon and a label, form and dialog buttons stay text only, and icon-only controls are named. Empty, no-results, not-found and no-permission states show one muted icon, while errors keep their danger tone. A task on some screens follows how the app's other screens use icons. The new `references/icons.md` has the rules and an action and icon map for lucide, Ant Design, MUI, Element Plus, Font Awesome and Material Symbols, with every name checked against its package. `DESIGN.md` gains an Icons section, `references/anti-patterns.md` a new `icon-soup` tell, and the list, detail and form templates now show the icons.
 - `references/component-libraries.md` has an Angular Material section (Angular Material 22): 40px table rows set once in the theme, a paginator with range, total and page sizes kept in the URL, labels above fields in new forms, and confirmation dialogs that open on Cancel. Thanks @Aaditya1305 (#57).
 
 ### Fixed
-- Keep keyboard focus within the confirmation dialogs in the list, form and detail templates, with the background page inactive while the dialog is open. On cancellation, restore focus to the button that opened the dialog.
+- Tab could leave the confirmation dialogs in the list, detail and form templates and reach the page behind. Now Tab and Shift+Tab stay inside the open dialog, and the page behind is inert. Esc and Cancel return focus to the button that opened it, or to the Orders heading when its row is gone, as `references/accessibility.md` asks. Thanks @daichunghy (#58).
 - The Codex plugin marketplace listed no plugin. Codex installs a plugin from a subfolder of the marketplace and copies only that folder. The marketplace entry now points at `skills/`, and its manifest `skills/.codex-plugin/plugin.json` names the skill folder. `codex plugin marketplace add vietIT2002/enterprise-admin-ui`, then `codex plugin add enterprise-admin-ui@enterprise-admin-ui`, now installs the skill (tested with Codex CLI 0.175). A test checks the layout and the manifest's version.
 
 ### Docs
