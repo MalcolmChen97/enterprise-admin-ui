@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Docs
+- The GitHub Action example in `docs/audit.md` pins `@v0.8.0`.
+
 ## [0.8.0] — 2026-12-23
 
 Icons that follow the project, an Angular Material section, a Codex plugin that installs, template dialogs that keep keyboard focus, and seven new locale profiles (en-GB, de-DE, zh-CN, pt-BR, fr-FR, ko-KR, ja-JP). Not re-measured on the benchmark.

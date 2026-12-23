@@ -96,7 +96,7 @@ Limits:
 The repository is also a GitHub Action. Start your app in an earlier step, then add one step:
 
 ```yaml
-- uses: vietIT2002/enterprise-admin-ui@v0.7.1
+- uses: vietIT2002/enterprise-admin-ui@v0.8.0
   with:
     targets: http://localhost:3000/orders http://localhost:3000/customers
     type: list
@@ -106,7 +106,7 @@ The repository is also a GitHub Action. Start your app in an earlier step, then 
 - `states: true` and `checks: true` turn on `--states` and `--checks`. `require`, `not-applicable`, `disposable` and `expect-text` work as the flags do. `args` takes any other flag, such as `--timeout 120`.
 - For pages behind a sign-in, pass `cookie: ${{ secrets.AUDIT_COOKIE }}`. The action hands it to the audit through an environment variable, never on a command line.
 - It uses the runner's Chrome. It needs Node.js 22 or later and sets up Node.js 24 when the runner has an older one.
-- `@v0.7.1` pins this release, so a later change to the audit cannot fail your build on its own. `@main` follows the latest changes, including ones not yet released.
+- `@v0.8.0` pins this release, so a later change to the audit cannot fail your build on its own. `@main` follows the latest changes, including ones not yet released.
 
 Without GitHub, run `audit-cli.mjs` from a copy of the skill folder in any CI that has Node.js and Chrome.
 
