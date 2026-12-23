@@ -13,6 +13,7 @@ Icons that follow the project, an Angular Material section, a Codex plugin that 
 - `references/component-libraries.md` has an Angular Material section (Angular Material 22): 40px table rows set once in the theme, a paginator with range, total and page sizes kept in the URL, labels above fields in new forms, and confirmation dialogs that open on Cancel. Thanks @Aaditya1305 (#57).
 
 ### Fixed
+- Keep keyboard focus within the confirmation dialogs in the list, form and detail templates, with the background page inactive while the dialog is open. On cancellation, restore focus to the button that opened the dialog.
 - The Codex plugin marketplace listed no plugin. Codex installs a plugin from a subfolder of the marketplace and copies only that folder. The marketplace entry now points at `skills/`, and its manifest `skills/.codex-plugin/plugin.json` names the skill folder. `codex plugin marketplace add vietIT2002/enterprise-admin-ui`, then `codex plugin add enterprise-admin-ui@enterprise-admin-ui`, now installs the skill (tested with Codex CLI 0.175). A test checks the layout and the manifest's version.
 
 ### Docs
