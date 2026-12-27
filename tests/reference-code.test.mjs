@@ -414,7 +414,7 @@ function vueList(url) {
     route.query = JSON.parse(JSON.stringify(query));
     watchers.forEach((load) => load());
   };
-  const code = block('component-libraries.md', "import { fetchOrders, type Order } from './api'").match(/<script setup lang="ts">\n([\s\S]*?)<\/script>/)[1];
+  const code = block('component-libraries.md', '@element-plus/icons-vue').match(/<script setup lang="ts">\n([\s\S]*?)<\/script>/)[1];
   const list = run(code, {
     vue: {
       ref: (value) => ({ value }),
