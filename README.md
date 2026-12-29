@@ -4,7 +4,7 @@
 
 **Admin screens that work on day one.** enterprise-admin-ui is an Agent Skill for Claude Code, Codex, Cursor and GitHub Copilot that teaches your coding agent how mature business software behaves. Use it for admin panels, back-office tools, ERP, CRM and other screens behind a login.
 
-[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Version 0.8.0](https://img.shields.io/badge/version-0.8.0-blue)
+[![CI](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/vietIT2002/enterprise-admin-ui/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Version 0.9.0](https://img.shields.io/badge/version-0.9.0-blue)
 
 [![The same orders page from the same prompt and the same data. Without the skill: KPI cards above the table and ALL-CAPS column headers. With the skill: status tabs with counts, the result count with its total, sentence-case headers, row selection and Export](docs/img/same-data-orders-1-first-screen.png)](https://vietit2002.github.io/enterprise-admin-ui-benchmark/?suite=v070)
 
@@ -263,7 +263,7 @@ skills/enterprise-admin-ui/
 | `icons.md` | Icon set, which controls carry an icon, action–icon map, icon fonts |
 | `dashboards-charts.md` | operational dashboards, KPI tiles, chart choice |
 | `tokens.md` | applying tokens in shadcn, Tailwind v3/v4 or plain CSS |
-| `data-formatting.md` | numbers, money, dates, time zones, empty values, profiles for nine locales |
+| `data-formatting.md` | numbers, money, dates, time zones, empty values, profiles for ten locales |
 | `bulk-import-export.md` | select all matching, partial failures, CSV import, export |
 | `accessibility.md` | WCAG 2.2 AA checklist for admin screens |
 | `anti-patterns.md` | 24 "AI template" tells, each with its fix and a way to detect it |
@@ -308,7 +308,7 @@ The skills work together. Use an aesthetics skill for the marketing site and thi
 
 **What does it run on my machine, and does any data leave it?** The skill is Markdown that your agent reads. The audit it asks the agent to run starts your installed Chrome or Edge in headless mode with a throwaway profile, sends nothing to any address of its own, and prints its report in the terminal. It clicks Delete only with `--disposable`, for mock data. The page templates load Tailwind from its CDN when online; `templates.css` beside them styles them without it. [What runs on your machine](docs/audit.md#what-runs-on-your-machine)
 
-**Does it handle my language and formats?** Formatting goes through `Intl` with the project locale. `data-formatting.md` has profiles for vi-VN, en-GB, de-DE, fr-FR, tr-TR, pt-BR, zh-CN, ja-JP and ko-KR, with money, dates, tax numbers, sorting and search. For example vi-VN: `1.250.000 ₫`, `dd/MM/yyyy HH:mm`, and a search that finds "Nguyễn" when somebody types "nguyen". Yours is missing? [Adding one](CONTRIBUTING.md#good-first-contributions) is a good first contribution.
+**Does it handle my language and formats?** Formatting goes through `Intl` with the project locale. `data-formatting.md` has profiles for vi-VN, en-GB, en-IN, de-DE, fr-FR, tr-TR, pt-BR, zh-CN, ja-JP and ko-KR, with money, dates, tax numbers, sorting and search. For example vi-VN: `1.250.000 ₫`, `dd/MM/yyyy HH:mm`, and a search that finds "Nguyễn" when somebody types "nguyen". Yours is missing? [Adding one](CONTRIBUTING.md#good-first-contributions) is a good first contribution.
 
 **The installer shows a "Medium" risk. Why?** `npx skills add` shows what three scanners think. For version 0.8.0, two say safe. Snyk notes that the audit opens a page you choose and can click Delete on mock data. [What each scanner says, and what limits those two things](docs/troubleshooting.md#the-installer-shows-a-medium-risk)
 

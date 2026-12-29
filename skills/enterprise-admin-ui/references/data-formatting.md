@@ -20,6 +20,7 @@ Read this when a screen shows numbers, money, percentages, dates, times, empty v
 - [fr-FR profile](#fr-fr-profile)
 - [ko-KR profile](#ko-kr-profile)
 - [ja-JP profile](#ja-jp-profile)
+- [en-IN profile](#en-in-profile)
 - [tr-TR profile](#tr-tr-profile)
 - [Code: formatters](#code-formatters)
 
@@ -103,9 +104,9 @@ Every output below was produced by running Node 24 (`Intl` and the formatters in
 ## Relative time
 
 - Use relative time only for events within about 7 days, and always together with the absolute value [inferred; Ant switches to absolute after 24 hours, Primer after 30 days].
-- Format it with `formatRelative(iso, locale, now)`, which wraps `Intl.RelativeTimeFormat(locale, { numeric: 'auto' })`, says "now" under a minute and then counts minutes, hours or days: vi-VN prints `bây giờ`, `2 phút trước`, `2 giờ trước`, `Hôm qua`, `3 ngày trước`.
+- Format it with `formatRelative(iso, locale, timeZone, now)`, which wraps `Intl.RelativeTimeFormat(locale, { numeric: 'auto' })`, says "now" under a minute and then counts minutes, hours or days: vi-VN prints `bây giờ`, `2 phút trước`, `2 giờ trước`, `Hôm qua`, `3 ngày trước`. Days are calendar days in the project time zone, so "yesterday" is always the previous date; the table under [Code: formatters](#code-formatters) shows the edges.
 - The absolute value is always visible text, and the relative value may follow it: "04/11/2026 15:58 · 2 giờ trước" (Record detail recipe in SKILL.md; `permissions-audit.md`). This holds everywhere a time appears: activity feeds, history tabs, "Last changed" stamps, notification lists and comment headers. Where space is tight, drop the relative part, never the absolute one [inferred].
-- Wrap both in one `<time>` whose `dateTime` holds the ISO value: `<time dateTime={iso} className="tabular-nums">{formatDateTime(iso, locale, timeZone)} · {formatRelative(iso, locale)}</time>`.
+- Wrap both in one `<time>` whose `dateTime` holds the ISO value: `<time dateTime={iso} className="tabular-nums">{formatDateTime(iso, locale, timeZone)} · {formatRelative(iso, locale, timeZone)}</time>`.
 - Events older than about 7 days show the absolute value alone, and accounting and audit columns always do [inferred].
 - Re-render relative text every minute so "2 phút trước" does not go stale [inferred].
 
@@ -354,6 +355,31 @@ Set `locale: ja-JP` and `time zone: Asia/Tokyo` in DESIGN.md. The examples use `
 | Sorting | Reuse `new Intl.Collator('ja-JP').compare`. For a directory ordered by reading, sort on the stored kana reading when one is available. |
 | Search | Normalize the query and search keys with `normalize('NFKC')` so `ＡＢＣ１２３` matches `ABC123` and `ｶﾀｶﾅ` matches `カタカナ`. For whole-value matches, `Intl.Collator('ja-JP', { usage: 'search', sensitivity: 'base' })` treats `かな` and `カナ` as equal. If kana-insensitive substring search is required, fold hiragana and katakana to a common script in the index and query. Keep the original spelling for display. |
 
+## en-IN profile
+
+Set `locale: en-IN` and `time zone: Asia/Kolkata` in DESIGN.md. The examples use `Intl` in Node.js 24.12; other runtimes may differ in symbols and spacing.
+
+| Item | Value |
+|---|---|
+| Locale | `<html lang="en-IN">` and `LOCALE = 'en-IN'` in `lib/locale.ts` |
+| Numbers | `12,34,567.5` for 1234567.5: the first group has three digits, then groups of two (the lakh/crore system), with a decimal point. Let `Intl.NumberFormat('en-IN')` group the digits; never hand-format with western groups of three. Right-align numeric columns. |
+| Money | INR, two decimal places, `₹12,34,567.50` for 1234567.5. Keep the rupee sign attached as `Intl` outputs it. |
+| Percent and change | `3.6%` for the fraction 0.036, or `+3.6%` with `signDisplay: 'exceptZero'`; the `%` sign follows the number with no space. |
+| Compact (chart axes only) | `12K` for 12,000, `12L` for 1,200,000 and `12Cr` for 120,000,000, or `12.3L` and `12.3Cr` with `maximumFractionDigits: 1` (L = lakh, 100,000; Cr = crore, 10,000,000). Spell out "lakh" or "crore" in the axis title, and show the full grouped value in tooltips, tables and record details. |
+| Date | `15 Jun 2026` with `dateStyle: 'medium'`; `dateStyle: 'short'` gives the day-first `15/06/26`. Prefer the medium form in tables so the day and month cannot be swapped. Store calendar dates as `2026-06-15`. |
+| Date-time | `15 Jun 2026, 18:35` in Kolkata for `2026-06-15T13:05:00Z`. Set `hourCycle: 'h23'` for the 24-hour operations clock, as in the shared formatter. |
+| Financial year | The financial year runs from 1 April to 31 March: label the period starting 1 April 2026 `FY 2026-27`. Report period pickers should offer financial years and quarters on that April–March cycle, show the exact start and end dates next to the `FY` label, and never derive the label from the calendar year alone. |
+| Time zone | `Asia/Kolkata` stays on UTC+05:30 all year (no DST). With `timeZoneName: 'short'`, the example time is `18:35 IST`. |
+| Relative time | `yesterday` and `in 2 hours` with `numeric: 'auto'`. Keep the absolute time visible in record details. |
+| Phone | Store as text, preferably in E.164 with country code `+91` followed by the 10-digit mobile number. Display mobile numbers as two groups of five digits, for example `+91 98765 43210`; use a fictional number in examples and screenshots. |
+| GSTIN | Store and display as text in capitals, never as a number: 15 characters made up of a 2-digit state code, the 10-character PAN, an entity number, `Z`, and a check character. |
+| PIN code | Postal codes belong in this profile because address forms, delivery and service-area checks, and address sorting in admin screens all key off them. A PIN code is 6 digits and never starts with `0`; store and display it as text with no spaces so it is never treated as a quantity. |
+| Case | English case mapping has no locale-specific dotted/dotless-I rule: pass `'en-IN'` anyway when changing case, and keep stored names and identifiers such as GSTINs in their original capitals. |
+| Sorting | Reuse `new Intl.Collator('en-IN').compare` for names and text. |
+| Search | Normalize the query and search keys with `normalize('NFKC')` and fold case and diacritics so `cafe` matches `café`. Keep the original spelling for display. |
+
+With `hi-IN`, the same compact amounts come out as `12 लाख` and `12 क॰` instead of `12L` and `12Cr`. On Hindi admin screens, use the `hi-IN` formatter output as it stands rather than mixing the English `L`/`Cr` abbreviations into Hindi labels; the digit grouping, `₹` amounts, `Asia/Kolkata` times, and April–March financial year stay the same.
+
 ## tr-TR profile
 
 Set `locale: tr-TR` and `time zone: Europe/Istanbul` in DESIGN.md. The examples use `Intl` in Node.js v26.13.1.
@@ -445,13 +471,19 @@ export function formatDateTime(iso: string, locale: string, timeZone: string, sh
   return `${text} (${parts.find((p) => p.type === 'timeZoneName')?.value})`
 }
 
-// Follows the absolute value, never replaces it: "04/11/2026 15:58 · 2 giờ trước".
-export function formatRelative(iso: string, locale: string, now = new Date()) {
-  const s = (new Date(iso).getTime() - now.getTime()) / 1000
-  const a = Math.abs(s)
-  const [n, unit]: [number, Intl.RelativeTimeFormatUnit] =
-    a < 60 ? [0, 'second'] : a < 3600 ? [s / 60, 'minute'] : a < 86400 ? [s / 3600, 'hour'] : [s / 86400, 'day']
-  return rtf(locale).format(Math.round(n), unit)
+// Follows the absolute value, never replaces it: "04/11/2026 15:58 · 2 giờ trước". It rounds before it picks the unit, so 3,599
+// seconds are an hour, not 60 minutes. After that it counts calendar days in `timeZone`, as it does for a date without a time.
+export function formatRelative(iso: string, locale: string, timeZone: string, now = new Date()) {
+  const ms = new Date(iso).getTime() - now.getTime()
+  const count = (size: number) => Math.sign(ms) * Math.round(Math.abs(ms) / size) // the past and the future round alike
+  const say = (n: number, unit: Intl.RelativeTimeFormatUnit) => rtf(locale).format(n, unit)
+  if (!DATE_ONLY.test(iso)) {
+    if (Math.abs(ms) < 60000) return say(0, 'second')
+    if (Math.abs(count(60000)) < 60) return say(count(60000), 'minute')
+    if (Math.abs(count(3600000)) < 24) return say(count(3600000), 'hour')
+  }
+  const day = (d: Date) => df('sv', { ...DATE, timeZone }).format(d) // 'sv' writes 2026-11-04
+  return say((Date.parse(DATE_ONLY.test(iso) ? iso : day(new Date(iso))) - Date.parse(day(now))) / 86400000, 'day')
 }
 
 // The one empty mark; render it through EmptyValue so it has the accessible name "Not set".
@@ -460,5 +492,17 @@ export const formatEmpty = () => '—'
 // Search folding, used by every file that matches text: "Nguyễn Văn Đức" → "nguyen van duc".
 export const foldVi = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
 ```
+
+What `formatRelative` prints close to an hour, a day and midnight. With `now` at `2026-11-06T01:00:00+07:00` and the time zone `Asia/Ho_Chi_Minh`:
+
+| Event | en-GB | vi-VN |
+|---|---|---|
+| `2026-11-06T00:59:30+07:00`, 30 seconds ago | now | bây giờ |
+| `2026-11-06T00:00:01+07:00`, 3,599 seconds ago | 1 hour ago | 1 giờ trước |
+| `2026-11-05T01:15:00+07:00`, 23 h 45 min ago | yesterday | Hôm qua |
+| `2026-11-04T22:30:00+07:00`, 26 h 30 min ago | 2 days ago | Hôm kia |
+| `2026-11-06T01:59:59+07:00`, in 3,599 seconds | in 1 hour | sau 1 giờ nữa |
+| `2026-11-07T23:00:00+07:00`, in 46 hours | tomorrow | Ngày mai |
+| `2026-11-10`, a due date | in 4 days | sau 4 ngày nữa |
 
 Usage: a page imports `LOCALE` and `TIME_ZONE` from `@/lib/locale` and passes them down (`<OrdersTable locale={LOCALE} timeZone={TIME_ZONE} />`). Cells call `formatAmount(row.total, 'VND', locale)`, `formatMoney(row.total, row.currency, locale)` or `formatDateTime(row.changedAt, locale, timeZone)`.
